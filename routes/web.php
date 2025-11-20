@@ -11,7 +11,9 @@ Route::middleware([
     config('jetstream.auth_session'),
     'verified',
 ])->group(function () {
+    // ruta del dashboard
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
 });
+
