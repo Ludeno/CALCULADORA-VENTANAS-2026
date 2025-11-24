@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('perfilerias', function (Blueprint $table) {
             $table->id('id_perfil');
-            $table->string('perfil');
+            $table->string('perfileria');
             $table->decimal('precio_unitario', 10, 2);
             $table->foreignId('id_unidadmedida')->constrained('unidadmedidas', 'id_unidadmedida'); // foreign key de unidadmedidas
             $table->softDeletes(); // Elimina la columna deleted_at
