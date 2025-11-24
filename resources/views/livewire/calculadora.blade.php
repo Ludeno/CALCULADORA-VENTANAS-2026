@@ -58,6 +58,7 @@
                             <th colspan="2">Dimencion de la ventana</th>
                             <th rowspan="2">Cantidad</th>
                             <th rowspan="2">Subtotal Bs</th>
+                            <th rowspan="2">Acciones</th>
                         </tr>
                         <tr>
                             <th>Alto(cm)</th>
@@ -74,6 +75,12 @@
                             <td></td>
                             <td></td>
                             <td></td>
+                            <td>
+                                <select class="form-select" aria-label="Default select example">
+                                    <option value="1">Editar</option>
+                                    <option value="2">Eliminar</option>
+                                </select>
+                            </td>
                         </tr>
                         <!-- fin de los resultados -->
 
