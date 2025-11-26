@@ -3,6 +3,10 @@
 namespace Database\Seeders;
 
 use App\Models\Accesorio;
+use App\Models\Calcantidade;
+use App\Models\Descuento;
+use App\Models\Linea;
+use App\Models\Materiale;
 use App\Models\Perfileria;
 use App\Models\Revestimiento;
 use App\Models\Unidadmedida;
@@ -27,14 +31,28 @@ class DatabaseSeeder extends Seeder
             'password' => bcrypt('79123133dev'),
         ]);
 
-        // cargamos las meidadas por defecto
+        // CARGAMOS UNIDADES DE MEDIDA POR DEFECTO EN LA TABLA unidadmedidas
         $BARRA = Unidadmedida::create(['unidad_medida' => 'Barra/6mts.']);
         $Mts = Unidadmedida::create(['unidad_medida' => 'Mts.']);
         $PIEZA = Unidadmedida::create(['unidad_medida' => 'PIEZA']);
         $CARTUCHO = Unidadmedida::create(['unidad_medida' => 'CARTUCHO']);
         $LAMINA = Unidadmedida::create(['unidad_medida' => 'LAMINA 4mm']);
+        $CM = Unidadmedida::create(['unidad_medida' => 'cm']);
 
-        // seeder para poner datos a las tablas de revestimiento, Accesorios y Perfilerias
+        // CARGAMOS LAS LINEAS POR DEFECTO
+        $linea_20 = Linea::create(['linea' => '20']);
+        $linea_25 = Linea::create(['linea' => '25']);
+
+        // CARGAMOS DATOS DE MATERIALES
+        $riel_superior = Materiale::create(['material' => 'Riel Superior']);
+        $riel_inferior = Materiale::create(['material' => 'Riel Inferior']);
+        $jamba = Materiale::create(['material' => 'Jamba']);
+        $parante = Materiale::create(['material' => 'Parante']);
+        $gancho = Materiale::create(['material' => 'Gancho']);
+        $zocalo = Materiale::create(['material' => 'Zocalo']);
+        $union_de_hoja = Materiale::create(['material' => 'Union de Hoja']);
+
+        // seeder para poner datos a las tablas de revestimiento, Accesorios, Perfilerias, descuentos y calcantidades
         // === PERFILERIA ===
         $perfileria = [
             [
@@ -164,6 +182,139 @@ class DatabaseSeeder extends Seeder
         ];
         foreach ($revestiemiento as $rev) {
             Revestimiento::create($rev);
+        }
+
+        // === DESCUENTOS LINEA 20 - 25 ===
+        $descuento = [
+            [ // LINEA 20
+                'descuento' => '1.20',
+                'id_material' => $riel_superior->id_material,
+                'id_unidadmedida' => $CM->id_unidadmedida,
+                'id_linea' => $linea_20->id_linea,
+            ],
+            [
+                'descuento' => '1.20',
+                'id_material' => $riel_inferior->id_material,
+                'id_unidadmedida' => $CM->id_unidadmedida,
+                'id_linea' => $linea_20->id_linea,
+            ],
+            [
+                'descuento' => '0.00',
+                'id_material' => $jamba->id_material,
+                'id_unidadmedida' => $CM->id_unidadmedida,
+                'id_linea' => $linea_20->id_linea,
+            ],
+            [
+                'descuento' => '2.50',
+                'id_material' => $parante->id_material,
+                'id_unidadmedida' => $CM->id_unidadmedida,
+                'id_linea' => $linea_20->id_linea,
+            ],
+            [
+                'descuento' => '2.50',
+                'id_material' => $gancho->id_material,
+                'id_unidadmedida' => $CM->id_unidadmedida,
+                'id_linea' => $linea_20->id_linea,
+            ],
+            [
+                'descuento' => '25.00',
+                'id_material' => $zocalo->id_material,
+                'id_unidadmedida' => $CM->id_unidadmedida,
+                'id_linea' => $linea_20->id_linea,
+            ],
+            [
+                'descuento' => '2.50',
+                'id_material' => $union_de_hoja->id_material,
+                'id_unidadmedida' => $CM->id_unidadmedida,
+                'id_linea' => $linea_20->id_linea,
+            ],
+            [ // LINEA 25
+                'descuento' => '1.60',
+                'id_material' => $riel_superior->id_material,
+                'id_unidadmedida' => $CM->id_unidadmedida,
+                'id_linea' => $linea_25->id_linea,
+            ],
+            [
+                'descuento' => '1.60',
+                'id_material' => $riel_inferior->id_material,
+                'id_unidadmedida' => $CM->id_unidadmedida,
+                'id_linea' => $linea_25->id_linea,
+            ],
+            [
+                'descuento' => '0.00',
+                'id_material' => $jamba->id_material,
+                'id_unidadmedida' => $CM->id_unidadmedida,
+                'id_linea' => $linea_25->id_linea,
+            ],
+            [
+                'descuento' => '3.50',
+                'id_material' => $parante->id_material,
+                'id_unidadmedida' => $CM->id_unidadmedida,
+                'id_linea' => $linea_25->id_linea,
+            ],
+            [
+                'descuento' => '3.50',
+                'id_material' => $gancho->id_material,
+                'id_unidadmedida' => $CM->id_unidadmedida,
+                'id_linea' => $linea_25->id_linea,
+            ],
+            [
+                'descuento' => '19.50',
+                'id_material' => $zocalo->id_material,
+                'id_unidadmedida' => $CM->id_unidadmedida,
+                'id_linea' => $linea_25->id_linea,
+            ],
+            [
+                'descuento' => '0.00',
+                'id_material' => $union_de_hoja->id_material,
+                'id_unidadmedida' => $CM->id_unidadmedida,
+                'id_linea' => $linea_25->id_linea,
+            ],
+        ];
+        foreach ($descuento as $des) {
+            Descuento::create($des);
+        }
+
+        // === CALCANTIDADES ===
+        $calcantidades = [
+            [
+                'cantidad' => 1, // no cambia
+                'id_material' => $riel_superior->id_material,
+                'id_unidadmedida' => $PIEZA->id_unidadmedida,
+            ],
+            [
+                'cantidad' => 1, // no cambia
+                'id_material' => $riel_inferior->id_material,
+                'id_unidadmedida' => $PIEZA->id_unidadmedida,
+            ],
+            [
+                'cantidad' => 2, // no cambia
+                'id_material' => $jamba->id_material,
+                'id_unidadmedida' => $PIEZA->id_unidadmedida,
+            ],
+            [
+                'cantidad' => 1, // si cambia: parante = 1 * cantidad_de_hojas
+                'id_material' => $parante->id_material,
+                'id_unidadmedida' => $PIEZA->id_unidadmedida,
+            ],
+            [
+                'cantidad' => 1, // si cambia: gancho = 1 * cantidad_de_hojas
+                'id_material' => $gancho->id_material,
+                'id_unidadmedida' => $PIEZA->id_unidadmedida,
+            ],
+            [
+                'cantidad' => 2, // si cambia: zocalo = 2 * cantidad_de_hojas
+                'id_material' => $zocalo->id_material,
+                'id_unidadmedida' => $PIEZA->id_unidadmedida,
+            ],
+            [
+                'cantidad' => 4, // si cambia: union_de_hoja = si la cantidad_de_hojas es 4 se pone 4 y si no se pone 0
+                'id_material' => $union_de_hoja->id_material,
+                'id_unidadmedida' => $PIEZA->id_unidadmedida,
+            ],
+        ];
+        foreach ($calcantidades as $calcant) {
+            Calcantidade::create($calcant);
         }
     }
 }

@@ -16,6 +16,7 @@ return new class extends Migration
             $table->decimal('descuento', 10, 2);
             $table->foreignId('id_material')->constrained('materiales', 'id_material');  // foreign key de materiales
             $table->foreignId('id_unidadmedida')->constrained('unidadmedidas', 'id_unidadmedida');  // foreign key de unidadmedidas
+            $table->foreignId('id_linea')->constrained('lineas', 'id_linea');  // foreign key de lineas
             $table->softDeletes();  // Elimina la columna deleted_at
             $table->timestamps();
         });

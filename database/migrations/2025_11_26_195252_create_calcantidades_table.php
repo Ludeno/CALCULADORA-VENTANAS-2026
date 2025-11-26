@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('calcantiades', function (Blueprint $table) {
+        Schema::create('calcantidades', function (Blueprint $table) {
             $table->id('id_calcantidad');
-            $table->decimal('cantidad', 10, 2);
+            $table->integer('cantidad');
             $table->foreignId('id_material')->constrained('materiales', 'id_material');  // foreign key de materiales
             $table->foreignId('id_unidadmedida')->constrained('unidadmedidas', 'id_unidadmedida');  // foreign key de unidadmedidas
             $table->softDeletes();  // eliminacion logica
@@ -26,7 +26,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('calcantiades', function (Blueprint $table) {
+        Schema::dropIfExists('calcantidades', function (Blueprint $table) {
             $table->dropSoftDeletes();  // eliminacion logica
         });
     }
