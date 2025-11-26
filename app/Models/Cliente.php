@@ -32,10 +32,4 @@ class Cliente extends Model
     {
         return $this->hasMany(Ventana::class, 'id_cliente', 'id_cliente');
     }
-
-    // descuentos (1) a clientes (N)
-    public function descuento()
-    {
-        return $this->belongsTo(Descuento::class, 'id_descuento', 'id_descuento');
-    }
 }

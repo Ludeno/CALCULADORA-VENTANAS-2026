@@ -71,4 +71,22 @@ class Ventana extends Model
     {
         return $this->belongsTo(Cliente::class, 'id_cliente', 'id_cliente');
     }
+
+    // descuentos (1) a ventanas (N)
+    public function descuento()
+    {
+        return $this->belongsTo(Descuento::class, 'id_descuento', 'id_descuento');
+    }
+
+    // calcantidades (1) a ventanas (N)
+    public function calcantidades()
+    {
+        return $this->belongsTo(Calcantidade::class, 'id_calcantidad', 'id_calcantidad');
+    }
+
+    // ventanas (1) a cotizaciones (N)
+    public function cotizaciones()
+    {
+        return $this->hasMany(Cotizacione::class, 'id_ventana', 'id_ventana');
+    }
 }

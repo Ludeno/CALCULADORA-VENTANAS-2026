@@ -13,14 +13,9 @@ return new class extends Migration
     {
         Schema::create('descuentos', function (Blueprint $table) {
             $table->id('id_descuento'); // descuentos l 20 - l 25
-            $table->string('tipo_de_descuento');
-            $table->decimal('riel_superior', 10, 2);
-            $table->decimal('riel_inferior', 10, 2);
-            $table->decimal('jamba', 10, 2);
-            $table->decimal('parante', 10, 2);
-            $table->decimal('gancho', 10, 2);
-            $table->decimal('zocalo', 10, 2);
-            $table->decimal('union_de_hoja', 10, 2);
+            $table->decimal('descuento', 10, 2);
+            $table->foreignId('id_material')->constrained('materiales', 'id_material');  // foreign key de materiales
+            $table->foreignId('id_unidadmedida')->constrained('unidadmedidas', 'id_unidadmedida');  // foreign key de unidadmedidas
             $table->softDeletes();  // Elimina la columna deleted_at
             $table->timestamps();
         });

@@ -39,4 +39,16 @@ class Unidadmedida extends Model
     {
         return $this->hasMany(Perfileria::class, 'id_unidadmedida', 'id_unidadmedida');
     }
+
+    // relacion unidadmedidas (1) a descuentos (N)
+    public function descuentos()
+    {
+        return $this->hasMany(Descuento::class, 'id_unidadmedida', 'id_unidadmedida');
+    }
+
+    // relacion unidadmedidas (1) a calcantidades (N)
+    public function cantidades()
+    {
+        return $this->hasMany(Calcantidade::class, 'id_unidadmedida', 'id_unidadmedida');
+    }
 }
