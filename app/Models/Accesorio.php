@@ -28,11 +28,5 @@ class Accesorio extends Model
     public function unidadmedidas()
     {
         return $this->belongsTo(Unidadmedida::class, 'id_unidadmedida', 'id_unidadmedida');
-    }
-
-    // relacion accesorios (N) a materiaprimas (N)
-    public function materiaprimas()
-    {
-        return $this->hasmany(Materiaprima::class, 'id_accesorio', 'id_accesorio');
-    }
+    } 
 }

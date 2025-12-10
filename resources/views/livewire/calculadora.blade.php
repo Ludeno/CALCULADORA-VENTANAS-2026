@@ -40,8 +40,9 @@
                     <div class="mb-3">
                         <label class="form-label">Linea</label>
                         <select class="form-select" aria-label="Default select example" wire:model.live="option_linea">
-                            <option value="20">Linea 20</option>
-                            <option value="25">Linea 25</option>
+                            @foreach ($lineas as $linea)
+                            <option value="{{ $linea->id_linea }}">Linea {{ $linea->linea }}</option>
+                            @endforeach
                         </select>
                     </div>
 
@@ -163,6 +164,8 @@
                                                 <select class="form-select" aria-label="Default select example">
                                                     <option value="1">Editar</option>
                                                     <option value="2">Eliminar</option>
+                                                    <option value="3">Ver Computos Metricos</option>
+                                                    <option value="4">ver P</option>
                                                 </select>
                                             </td>
                                         </tr>
@@ -197,8 +200,15 @@
 
                                 <!-- boton para compartir directamente -->
                                 <a href="#" class="btn btn-primary d-none d-sm-inline-block m-2">
+                                    
                                     <i class="ti ti-share"></i>
                                     Compartir directamente
+                                </a>
+
+                                <!-- boton para ver todos los computos metricos y p de todas las ventanas -->
+                                <a href="#" class="btn btn-primary d-none d-sm-inline-block m-2">
+                                    <i class="ti ti-clipboard"></i>
+                                    Ver todos los C.M. y P.
                                 </a>
 
                             </div>

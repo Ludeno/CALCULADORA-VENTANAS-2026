@@ -24,15 +24,9 @@ class Perfileria extends Model
         'deleted_at',
     ];
 
-    // relacion unidadmedidas (1) a perfilerias (1)
+    // relacion unidadmedidas (1) a perfilerias (N)
     public function unidadmedidas()
     {
         return $this->belongsTo(Unidadmedida::class, 'id_unidadmedida', 'id_unidadmedida');
-    }
-
-    // relacion perfilerias (N) a materiaprimas (N)
-   public function materiaprimas()
-    {
-        return $this->hasmany(Materiaprima::class, 'id_perfileria', 'id_perfileria');
-    }
+    } 
 }

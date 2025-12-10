@@ -27,4 +27,16 @@ class Linea extends Model
     {
         return $this->hasMany(Descuento::class, 'id_linea', 'id_linea');
     }
+
+    // linea (1) a ventanas (N)
+    public function ventanas()
+    {
+        return $this->hasMany(Ventana::class, 'id_linea', 'id_linea');
+    }
+
+    // linea (1) a descuentosvidrios (N)
+    public function descuentosvidrios()
+    {
+        return $this->hasMany(Descuentosvidrio::class, 'id_linea', 'id_linea');
+    }
 }

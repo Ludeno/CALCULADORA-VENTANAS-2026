@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Models\Linea;
 use App\Models\Revestimiento;
 use Livewire\Component;
 
@@ -9,6 +10,9 @@ class Calculadora extends Component
 {
     // TRAEMOS LOS DATOS DE LA TABLA REVESTIMIENTO 
     public $revestimientos;
+
+    //TRAEMOS LOS DATOS DE TODAS LAS LINEAS
+    public $lineas;
 
     // CREATE FORM (CALCULOS)
     public $alto;
@@ -21,6 +25,9 @@ class Calculadora extends Component
     {
         // cargamos los datos de la tabla revestimiento
         $this->revestimientos = Revestimiento::all();
+
+        // cargamos todas las lineas
+        $this->lineas = Linea::all();
 
         // Inicializamos el cálculo
         $this->calcularResultados();
@@ -40,7 +47,7 @@ class Calculadora extends Component
         }
         //  ========= SI ES LINEA 25 =========
         if($this->option_linea == '25'){
-            $this->calcularLinea40();
+            $this->calcularLinea25();
         }
     }
 

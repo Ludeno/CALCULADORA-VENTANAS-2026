@@ -19,14 +19,10 @@ class Descuento extends Model
     //protegemos los demas datos
     protected $fillable = [
         'descuento',
+        'id_unidadmedida',
+        'id_linea',
         'delete_at',
     ];
-
-    // descuentos (1) a ventanas (N)
-    public function ventanas()
-    {
-        return $this->hasMany(Ventana::class, 'id_descuento', 'id_descuento');
-    }
 
     // materiales (1) a descuentos (1)
     public function materiales()

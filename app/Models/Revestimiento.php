@@ -29,10 +29,4 @@ class Revestimiento extends Model
     {
         return $this->belongsTo(Unidadmedida::class, 'id_unidadmedida', 'id_unidadmedida');
     }
-
-    // relacion revestimiento (N) a materiaprimas (N)
-    public function materiaprimas()
-    {
-        return $this->hasmany(Materiaprima::class, 'id_revestimiento', 'id_revestimiento');
-    }
 }

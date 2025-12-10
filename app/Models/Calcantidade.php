@@ -19,6 +19,8 @@ class Calcantidade extends Model
     //protegemos los demas datos
     protected $fillable = [
         'cantidad',
+        'id_unidadmedida', 
+        'id_material',
         'delete_at',
     ];
 
@@ -34,9 +36,4 @@ class Calcantidade extends Model
         return $this->belongsTo(Unidadmedida::class, 'id_unidadmedida', 'id_unidadmedida');
     }
 
-    // calcantidades (1) a ventanas (N)
-    public function ventanas()
-    {
-        return $this->hasMany(Ventana::class, 'id_calcantidad', 'id_calcantidad');
-    }
 }

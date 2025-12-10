@@ -33,4 +33,10 @@ class Materiale extends Model
     {
         return $this->hasOne(Descuento::class, 'id_material', 'id_material');
     }
+
+    // materiales (1) a descuentosvidrios (1)
+    public function descuentosvidrios()
+    {
+        return $this->hasOne(Descuentosvidrio::class, 'id_material', 'id_material');
+    }
 }

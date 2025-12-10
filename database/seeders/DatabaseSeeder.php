@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Accesorio;
 use App\Models\Calcantidade;
 use App\Models\Descuento;
+use App\Models\Descuentosvidrio;
 use App\Models\Linea;
 use App\Models\Materiale;
 use App\Models\Perfileria;
@@ -51,6 +52,9 @@ class DatabaseSeeder extends Seeder
         $gancho = Materiale::create(['material' => 'Gancho']);
         $zocalo = Materiale::create(['material' => 'Zocalo']);
         $union_de_hoja = Materiale::create(['material' => 'Union de Hoja']);
+        // vidrio
+        $alto_vidrio = Materiale::create(['material' => 'Alto Vidrio']);
+        $ancho_vidrio = Materiale::create(['material' => 'Ancho Vidrio']);
 
         // seeder para poner datos a las tablas de revestimiento, Accesorios, Perfilerias, descuentos y calcantidades
         // === PERFILERIA ===
@@ -216,7 +220,19 @@ class DatabaseSeeder extends Seeder
                 'id_unidadmedida' => $CM->id_unidadmedida,
                 'id_linea' => $linea_20->id_linea,
             ],
-            [
+            [ // 2 hojas
+                'descuento' => '13.00',
+                'id_material' => $zocalo->id_material,
+                'id_unidadmedida' => $CM->id_unidadmedida,
+                'id_linea' => $linea_20->id_linea,
+            ],
+            [ // 3 hojas 
+                'descuento' => '15.50',
+                'id_material' => $zocalo->id_material,
+                'id_unidadmedida' => $CM->id_unidadmedida,
+                'id_linea' => $linea_20->id_linea,
+            ],
+            [ // 4 hojas
                 'descuento' => '25.00',
                 'id_material' => $zocalo->id_material,
                 'id_unidadmedida' => $CM->id_unidadmedida,
@@ -258,8 +274,20 @@ class DatabaseSeeder extends Seeder
                 'id_unidadmedida' => $CM->id_unidadmedida,
                 'id_linea' => $linea_25->id_linea,
             ],
-            [
+            [ // 2 hojas
+                'descuento' => '16.00',
+                'id_material' => $zocalo->id_material,
+                'id_unidadmedida' => $CM->id_unidadmedida,
+                'id_linea' => $linea_25->id_linea,
+            ],
+            [ // 3 hojas
                 'descuento' => '19.50',
+                'id_material' => $zocalo->id_material,
+                'id_unidadmedida' => $CM->id_unidadmedida,
+                'id_linea' => $linea_25->id_linea,
+            ],
+            [ // 4 hojas
+                'descuento' => '30.00',
                 'id_material' => $zocalo->id_material,
                 'id_unidadmedida' => $CM->id_unidadmedida,
                 'id_linea' => $linea_25->id_linea,
@@ -273,6 +301,39 @@ class DatabaseSeeder extends Seeder
         ];
         foreach ($descuento as $des) {
             Descuento::create($des);
+        }
+
+        // === DESCUENTO VIDRIOS ====
+        $descuento_vidrios = [
+            // vidrio - linea 20
+            [
+                'descuento' => '8.20',
+                'id_material' => $alto_vidrio->id_material,
+                'id_unidadmedida' => $CM->id_unidadmedida,
+                'id_linea' => $linea_20->id_linea,
+            ],
+            [
+                'descuento' => '1.60',
+                'id_material' => $ancho_vidrio->id_material,
+                'id_unidadmedida' => $CM->id_unidadmedida,
+                'id_linea' => $linea_20->id_linea,
+            ],
+            // vidrio linea 25
+            [
+                'descuento' => '11.70',
+                'id_material' => $alto_vidrio->id_material,
+                'id_unidadmedida' => $CM->id_unidadmedida,
+                'id_linea' => $linea_25->id_linea,
+            ],
+            [
+                'descuento' => '1.30',
+                'id_material' => $ancho_vidrio->id_material,
+                'id_unidadmedida' => $CM->id_unidadmedida,
+                'id_linea' => $linea_25->id_linea,
+            ],
+        ];
+        foreach ($descuento_vidrios as $desvidrio) {
+            Descuentosvidrio::create($desvidrio);
         }
 
         // === CALCANTIDADES ===

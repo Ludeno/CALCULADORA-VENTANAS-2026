@@ -27,66 +27,16 @@ class Ventana extends Model
         'id_descuento',
     ];
 
-    // Relación con revestimientos a través de MateriaPrima
-    public function revestimientos()
-    {
-        return $this->hasManyThrough(
-            Revestimiento::class,   // modelo final
-            MateriaPrima::class,    // pivote con datos
-            'id_ventana',           // FK de MateriaPrima hacia Ventana
-            'id_revestimiento',     // PK de Revestimiento
-            'id_ventana',           // PK de Ventana
-            'id_revestimiento'      // FK de MateriaPrima hacia Revestimiento
-        );
-    }
-
-    // Relación con perfilerias
-    public function perfilerias()
-    {
-        return $this->hasManyThrough(
-            Perfileria::class,
-            MateriaPrima::class,
-            'id_ventana',
-            'id_perfileria',
-            'id_ventana',
-            'id_perfileria'
-        );
-    }
-
-    // Relación con accesorios
-    public function accesorios()
-    {
-        return $this->hasManyThrough(
-            Accesorio::class,
-            MateriaPrima::class,
-            'id_ventana',
-            'id_accesorio',
-            'id_ventana',
-            'id_accesorio'
-        );
-    }
-
     // clientes (0) a ventanas (N)
     public function cliente()
     {
         return $this->belongsTo(Cliente::class, 'id_cliente', 'id_cliente');
     }
 
-    // descuentos (1) a ventanas (N)
-    public function descuento()
+    // linea (1) a ventanas (N)
+    public function lineas()
     {
-        return $this->belongsTo(Descuento::class, 'id_descuento', 'id_descuento');
+        return $this->belongsTo(Linea::class, 'id_linea', 'id_linea');
     }
 
-    // calcantidades (1) a ventanas (N)
-    public function calcantidades()
-    {
-        return $this->belongsTo(Calcantidade::class, 'id_calcantidad', 'id_calcantidad');
-    }
-
-    // ventanas (1) a cotizaciones (N)
-    public function cotizaciones()
-    {
-        return $this->hasMany(Cotizacione::class, 'id_ventana', 'id_ventana');
-    }
 }

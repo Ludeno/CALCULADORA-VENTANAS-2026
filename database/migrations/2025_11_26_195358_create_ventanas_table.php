@@ -19,7 +19,7 @@ return new class extends Migration
             $table->decimal('Area_m2', 10, 2);
             $table->integer('numero_de_hojas');
             $table->decimal('subtotal', 10, 2);
-            $table->foreignId('id_descuento')->constrained('descuentos', 'id_descuento'); // foreign key de descuentos 
+            $table->foreignId('id_linea')->constrained('lineas', 'id_linea'); // foreign key de lineas 
             $table->unsignedBigInteger('id_cliente')->nullable(); // llave foreanea a clientes
             $table->foreign('id_cliente')->references('id_cliente')->on('clientes');
             $table->softDeletes(); // Elimina la columna deleted_at
