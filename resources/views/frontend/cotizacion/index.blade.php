@@ -37,7 +37,7 @@
                     <!-- end card header -->
 
                     <!-- llamamos al livewiere de calculadora -->
-                    @livewire('calculadora')
+                    @livewire('cotizacion.cotizacion')
 
                     <!-- footer start -->
                     <div class="card-footer d-flex align-items-center">
