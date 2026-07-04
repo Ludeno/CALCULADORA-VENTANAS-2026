@@ -35,7 +35,7 @@ class Configuraciones extends Component
     public $vidrios_25;
 
 
-
+    
     public function mount(ApiService $api)
     {
         // cargamos todos los datos de de perfileria
@@ -68,8 +68,6 @@ class Configuraciones extends Component
         $this->vidrios_25 = $vidrios_25->descuentosvidrios;
     }
 
-
-    
     public function render()
     {
         return view('livewire.configuraciones');

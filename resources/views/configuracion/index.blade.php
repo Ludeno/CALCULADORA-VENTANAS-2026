@@ -25,6 +25,6 @@
 
 <!-- Page body -->
 <!-- llamamos al livewire -->
-@livewire('configuraciones')
+@livewire('configuraciones.configuraciones')
 
 @endsection
