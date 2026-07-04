@@ -4,26 +4,26 @@ namespace App\Livewire\Configuraciones\Body;
 
 use Livewire\Component;
 
-// api
-use App\Services\ApiService;
+// api - base - Resvestimiento_api
+use App\Services\base\Revestimiento_api;
 
 class Revestimiento extends Component
 {
     //  api
-    protected ApiService $api;
+    protected Revestimiento_api $revestimiento_api;
 
     // variable
     public $revestimientos = [];
 
     // precargamos la api en todo el componente
-    public function boot(ApiService $api) {
-        $this->api = $api;
+    public function boot(Revestimiento_api $revestimiento_api) {
+        $this->revestimiento_api = $revestimiento_api;
     }
 
     // constructor del componente o precargador de datos
     public function mount() {
         // cargamos los datos de vidrio
-        $this->revestimientos = $this->api->precioVidrios();
+        $this->revestimientos = $this->revestimiento_api->precioVidrios();
     }
 
     // renderizador de la vista

@@ -15,19 +15,8 @@ class ApiService
         ]);
     }
 
-    // get
-    public function precioVidrios()
-    {
-        return $this->client()
-            ->get(env('API_URL') . '/precio_vidrios')
-            ->json(['precio_vidrios']);
-    }
-
-    // post
-    public function cotizar(array $datos)
-    {
-        return $this->client()
-            ->post(env('API_URL') . '/cotizar', $datos)
-            ->json();
+    // url api
+    protected function apiUrl(){
+        return env('API_URL');
     }
 }
