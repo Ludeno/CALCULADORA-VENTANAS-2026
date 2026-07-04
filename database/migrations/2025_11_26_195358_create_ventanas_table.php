@@ -18,10 +18,11 @@ return new class extends Migration
             $table->integer('cantidad');
             $table->decimal('Area_m2', 10, 2);
             $table->integer('numero_de_hojas');
-            $table->decimal('subtotal', 10, 2);
+            $table->integer('id_user');
             $table->foreignId('id_linea')->constrained('lineas', 'id_linea'); // foreign key de lineas 
             $table->unsignedBigInteger('id_cliente')->nullable(); // llave foreanea a clientes
             $table->foreign('id_cliente')->references('id_cliente')->on('clientes');
+            $table->foreignId('id_revestimiento')->constrained('revestimientos', 'id_revestimiento'); // foreign key de lineas 
             $table->softDeletes(); // Elimina la columna deleted_at
             $table->timestamps();
         });

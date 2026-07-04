@@ -29,4 +29,10 @@ class Revestimiento extends Model
     {
         return $this->belongsTo(Unidadmedida::class, 'id_unidadmedida', 'id_unidadmedida');
     }
+
+    // revestimientos (1) a ventanas (N)
+    public function ventanas()
+    {
+        return $this->hasMany(Ventana::class, 'id_revestimiento', 'id_revestimiento');
+    }
 }

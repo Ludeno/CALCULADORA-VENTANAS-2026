@@ -8,6 +8,7 @@ export default defineConfig({
             refresh: true,
         }),
     ],
+    //servidor local
     server: {
         hmr: {
             host: 'localhost',
@@ -15,9 +16,20 @@ export default defineConfig({
             port: 3000
         }
     },
-    build: {
-        commonjsOptions: {
-            transformMixedEsModules: true
-        }
-    }
+    // servidor en red
+    // server: {
+    //     hmr: {
+    //         host: '0.0.0.0',
+    //         port: 5173,
+    //         hmr: {
+    //             host: '192.168.1.16', // IP de tu servidor Laravel en la red
+    //             protocol: 'ws',
+    //         },
+    //     }
+    // },
+    // build: {
+    //     commonjsOptions: {
+    //         transformMixedEsModules: true
+    //     }
+    // }
 });

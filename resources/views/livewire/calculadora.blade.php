@@ -7,55 +7,61 @@
             <!-- creamos el formulario para subir datos -->
             <div class="col-xl-4">
                 <h3>Formulario de Cotizaciones</h3>
-                <form wire:submit.prevent="save">
+                <form wire:submit.prevent="insertarVentana">
                     <!-- alto -->
                     <div class="mb-3">
                         <label class="form-label">Alto(cm)</label>
-                        <input type="number" class="form-control" step="0.01" wire:model.live="alto">
+                        <input type="number" class="form-control" step="0.01" wire:model="alto">
+                        @error('alto') <span class="text-danger">{{ $message }}</span> @enderror
                     </div>
 
                     <!-- ancho -->
                     <div class="mb-3">
                         <label class="form-label">Ancho(cm)</label>
-                        <input type="number" class="form-control" step="0.01" wire:model.live="ancho">
+                        <input type="number" class="form-control" step="0.01" wire:model="ancho">
+                        @error('ancho') <span class="text-danger">{{ $message }}</span> @enderror
                     </div>
 
                     <!-- cantidad de hojas -->
                     <div class="mb-3">
                         <label class="form-label">Cantidad de Hojas</label>
-                        <select class="form-select" aria-label="Default select example" wire:model.live="cantidad_hojas">
+                        <select class="form-select" wire:model="cantidad_hojas">
                             <option value="2"> 2</option>
                             <option value="3"> 3</option>
                             <option value="4"> 4</option>
                         </select>
+                        @error('cantidad_hojas') <span class="text-danger">{{ $message }}</span> @enderror
                     </div>
 
                     <!-- cantidad de ventanas -->
                     <div class="mb-3">
                         <label class="form-label">Cantidad de Ventanas</label>
-                        <input type="number" class="form-control" wire:model.live="cantidad_ventanas">
+                        <input type="number" class="form-control" wire:model="cantidad_ventanas">
+                        @error('cantidad_ventanas') <span class="text-danger">{{ $message }}</span> @enderror
                     </div>
 
                     <!-- linea 20 o 25 -->
                     <div class="mb-3">
                         <label class="form-label">Linea</label>
-                        <select class="form-select" aria-label="Default select example" wire:model.live="option_linea">
+                        <select class="form-select" wire:model="option_linea">
                             @foreach ($lineas as $linea)
                             <option value="{{ $linea->id_linea }}">Linea {{ $linea->linea }}</option>
                             @endforeach
                         </select>
+                        @error('option_linea') <span class="text-danger">{{ $message }}</span> @enderror
                     </div>
 
                     <!-- color de vidrios -->
                     <div class="mb-3">
                         <label class="form-label">Color de vidrios</label>
-                        <select class="form-select" aria-label="Default select example">
+                        <select class="form-select" wire:model="option_revestimiento">
                             @foreach($revestimientos as $revestimiento)
                             <option value="{{ $revestimiento->id_revestimiento }}">
                                 {{ $revestimiento->revestimiento }} - {{ $revestimiento->precio_unitario }} Bs
                             </option>
                             @endforeach
                         </select>
+                        @error('option_revestimiento') <span class="text-danger">{{ $message }}</span> @enderror
                     </div>
 
                     <!-- boton para enviar -->

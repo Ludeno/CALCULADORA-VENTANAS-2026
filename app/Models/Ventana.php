@@ -23,8 +23,7 @@ class Ventana extends Model
         'cantidad',
         'Area_m2',
         'numero_de_hojas',
-        'subtotal',
-        'id_descuento',
+        'id_user',
     ];
 
     // clientes (0) a ventanas (N)
@@ -37,6 +36,12 @@ class Ventana extends Model
     public function lineas()
     {
         return $this->belongsTo(Linea::class, 'id_linea', 'id_linea');
+    }
+
+    // revestimiento (1) a ventanas (N)
+    public function revestimientos()
+    {
+        return $this->belongsTo(Revestimiento::class, 'id_revestimiento', 'id_revestimiento');
     }
 
 }

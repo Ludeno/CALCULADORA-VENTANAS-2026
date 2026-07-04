@@ -89,7 +89,7 @@
                                 <!-- VIDRIO L20 -->
                                     <div class="card mb-2">
                                         <div class="card-header">
-                                            <h3 class="card-title">Descuentos Vidros L - 25</h3>
+                                            <h3 class="card-title">Descuentos Vidros L - 20</h3>
                                         </div>
                                         <table class="table card-table table-vcenter">
                                             <thead>
@@ -527,10 +527,10 @@
                                                             <input class="form-check-input m-0 align-middle table-selectable-check" type="checkbox" aria-label="Select invoice" value="true">
                                                         </td>
 
-                                                        <td>{{ $revestimiento->id_revestimiento }}</td>
-                                                        <td>{{ $revestimiento->revestimiento }}</td>
-                                                        <td>{{ $revestimiento->unidadmedidas->unidad_medida }}</td>
-                                                        <td>{{ $revestimiento->precio_unitario }} Bs</td>
+                                                        <td>{{ $revestimiento['tipo_vidrio'] }}</td>
+   
+                                                        <td>{{ $revestimiento['precio'] }} Bs</td>
+                                                       
                                                         <td>
                                                             <select class="form-select" aria-label="Default select example">
                                                                 <option value="1">Editar</option>
