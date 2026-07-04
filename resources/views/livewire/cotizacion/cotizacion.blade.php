@@ -5,12 +5,11 @@
 
         <div class="row">
 
-            <!-- formulario -->
-
+            <!-- formulario cotizacion -->
             <div class="col-xl-4">
                 <h3>Formulario de Cotizaciones</h3>
 
-                <livewire:cotizacion.body.formulario/>
+                <livewire:cotizacion.body.formulario />
 
             </div>
 
@@ -21,7 +20,7 @@
             <!-- resultados -->
             <div class="col-xl-8 table-responsive">
 
-                <livewire:cotizacion.body.resultado/>
+                <livewire:cotizacion.body.resultado />
 
             </div>
 

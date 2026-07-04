@@ -58,7 +58,7 @@
                             @foreach($presupuesto as $ventana)
                             <tr>
                                 <td>
-                                  
+
                                 </td>
                                 <td>
                                     {{ $ventana['dimension_de_la_ventana']['alto'] }}
@@ -106,10 +106,16 @@
                 <div class="card-footer d-flex align-items-center">
 
                     <!-- boton para imprimir e guardar -->
-                    <a href="#" class="btn btn-primary d-none d-sm-inline-block m-2">
+                    <a href="#" class="btn btn-primary d-none d-sm-inline-block m-2" data-bs-toggle="modal" data-bs-target="#modal-cliente">
                         <i class="ti ti-printer"></i>
                         Guardar e Imprimir
                     </a>
+
+                    <!-- form - window -->
+                    <a href="#" class="btn btn-primary d-sm-none btn-icon" data-bs-toggle="modal"
+                        data-bs-target="#modal-cliente" aria-label="Create new report">
+                    </a>
+                    <!-- end form -->
 
                     <!-- boton para compartir directamente -->
                     <a href="#" class="btn btn-primary d-none d-sm-inline-block m-2">
@@ -130,5 +136,8 @@
             </div>
         </div>
     </div>
+
+    <!-- formulario para el cliente -->
+    @livewire('cotizacion.body.cliente')
 
 </div>

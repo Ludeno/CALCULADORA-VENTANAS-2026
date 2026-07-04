@@ -147,7 +147,7 @@ return [
         [
             'text' => 'Calculadora',
             'icon' => 'ti ti-calculator',
-            'url' => 'calculadora',
+            'url' => 'cotizacion',
         ],
 
         [

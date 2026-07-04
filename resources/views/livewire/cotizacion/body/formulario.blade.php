@@ -49,8 +49,8 @@
         <div class="mb-3">
             <label class="form-label">Color de vidrios</label>
             <select class="form-select" wire:model="option_revestimiento">
-                @foreach($revestimientos as $revestimiento)
                 <option value="0" selected>Seleccione un revestimiento</option>
+                @foreach($revestimientos as $revestimiento)
                 <option value="{{ $revestimiento['tipo_vidrio'] }}">
                     {{ $revestimiento['tipo_vidrio'] }} - {{ $revestimiento['precio'] }} Bs
                 </option>
