@@ -55,13 +55,23 @@
                         <tbody>
 
                             <!-- los resultados aca -->
-                            @if(!empty($presupuesto))
+                            @foreach($presupuesto as $ventana)
                             <tr>
-                                <td></td>
-                                <td>{{ $presupuesto['dimension_de_la_ventana']['alto'] }}</td>
-                                <td>{{ $presupuesto['dimension_de_la_ventana']['ancho'] }}</td>
-                                <td>{{ $presupuesto['cantidad'] }}</td>
-                                <td>{{ number_format($presupuesto['precio_unitario_bs'], 2) }} Bs</td>
+                                <td>
+                                  
+                                </td>
+                                <td>
+                                    {{ $ventana['dimension_de_la_ventana']['alto'] }}
+                                </td>
+                                <td>
+                                    {{ $ventana['dimension_de_la_ventana']['ancho'] }}
+                                </td>
+                                <td>
+                                    {{ $ventana['cantidad'] }}
+                                </td>
+                                <td>
+                                    {{ number_format($ventana['precio_unitario_bs'], 2) }} Bs
+                                </td>
                                 <td>
                                     <select class="form-select" aria-label="Default select example">
                                         <option value="1">Editar</option>
@@ -71,14 +81,14 @@
                                     </select>
                                 </td>
                             </tr>
-                            @endif
+                            @endforeach
                             <!-- fin de los resultados -->
 
                             <!-- los totales aca -->
                             <tr>
                             <tr>
                                 <td colspan="4" style="text-align: end;">Costo total en Bolivianos</td>
-                                <td></td>
+                                <td>{{ number_format($total, 2) }} Bs</td>
                             </tr>
                             <tr>
                                 <td colspan="4" style="text-align: end;">Costo total en Dolares</td>

@@ -82,10 +82,21 @@ class Formulario extends Component
                 //'id_user' => $this->user_id
             ]);
 
-            
-            // enviamos los datos a el componente Resultado
-            $this->dispatch('presupuesto', $this->resultado["informe_de_presupuesto"]);
+
+            // enviamos el resultado completo a el componente Padre(Cotizacion.php)
+            $this->dispatch(
+                'cotizacion.ventana_agregada',
+                $this->resultado
+            );
             //
+            $this->reset([
+                'alto',
+                'ancho',
+                'cantidad_hojas',
+                'cantidad_ventanas',
+                'option_linea',
+                'option_revestimiento',
+            ]);
         } catch (\Exception $e) {
             session()->flash('error', $e->getMessage());
         }

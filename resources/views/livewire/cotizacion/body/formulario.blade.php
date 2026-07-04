@@ -19,6 +19,7 @@
         <div class="mb-3">
             <label class="form-label">Cantidad de Hojas</label>
             <select class="form-select" wire:model="cantidad_hojas">
+                <option value="">Seleccione la cantidad</option>
                 <option value="2"> 2</option>
                 <option value="3"> 3</option>
                 <option value="4"> 4</option>
@@ -37,6 +38,7 @@
         <div class="mb-3">
             <label class="form-label">Linea</label>
             <select class="form-select" wire:model="option_linea">
+                <option value="">Seleccione una linea</option>
                 <option value="20">Linea 20</option>
                 <option value="25">Linea 25</option>
             </select>
@@ -48,6 +50,7 @@
             <label class="form-label">Color de vidrios</label>
             <select class="form-select" wire:model="option_revestimiento">
                 @foreach($revestimientos as $revestimiento)
+                <option value="0" selected>Seleccione un revestimiento</option>
                 <option value="{{ $revestimiento['tipo_vidrio'] }}">
                     {{ $revestimiento['tipo_vidrio'] }} - {{ $revestimiento['precio'] }} Bs
                 </option>
