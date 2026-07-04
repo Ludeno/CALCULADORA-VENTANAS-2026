@@ -16,7 +16,7 @@ Route::middleware([
 ])->group(function () {
     // ruta de la calculadora
     Route::get('/dashboard', function () {
-        return view('cotizacion.index');
+        return view('frontend.cotizacion.index');
     });
 
     // Ruta para la cotizacion
