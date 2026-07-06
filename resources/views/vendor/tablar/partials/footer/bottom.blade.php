@@ -14,7 +14,7 @@
             <div class="col-12 col-lg-auto mt-3 mt-lg-0">
                 <ul class="list-inline list-inline-dots mb-0">
                     <li class="list-inline-item">
-                        <a href="https://github.com/OscarBDev" class="link-secondary" rel="noopener" >Realizado por OscarBDev</a>
+                        <a href="https://github.com/OscarBDev" class="link-secondary" rel="noopener" >Devs</a>
                     </li>
                     <li class="list-inline-item">
                         <a href="https://ebuz.xyz" class="link-secondary" rel="noopener">

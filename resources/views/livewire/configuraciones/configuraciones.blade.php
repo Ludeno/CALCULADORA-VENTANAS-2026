@@ -17,19 +17,38 @@
                         <div class="card-body border-bottom py-3">
 
                             <!-- descuentos l20 -->
-                            <livewire:configuraciones.body.descuentosl20>
-                            <livewire:configuraciones.body.descuentosvidriol20>
+                            <div class="row">
+                                <div class="col-xl-6">
+                                    <livewire:configuraciones.body.descuentosl20 />
+                                </div>
+                                <div class="col-xl-6">
+                                    <livewire:configuraciones.body.descuentosvidriol20 />
+                                </div>
+                            </div>
+
 
                             <!-- descuentos l25 -->
-                            <livewire:configuraciones.body.descuentosl25>
-                            <livewire:configuraciones.body.descuentosvidriol25>
+                            <div class="row">
+                                <div class="col-xl-6">
+                                    <livewire:configuraciones.body.descuentosl25 />
+                                </div>
+                                <div class="col-xl-6">
+                                    <livewire:configuraciones.body.descuentosvidriol25 />
+                                </div>
+                            </div>
+
+                            <hr>
 
                             <!-- configuracion de dolares -->
-                            <livewire:configuraciones.body.cambiodolares>
+                            <livewire:configuraciones.body.cambiodolares />
+
+                            <hr>
+
+                            <h3>Configuraciones de Materia Prima</h3>
 
                             <!-- configuracion de materia prima -->
-                            <livewire:configuraciones.body.perfileria>
-                            <livewire:configuraciones.body.accesorios>
+                            <livewire:configuraciones.body.perfileria />
+                            <livewire:configuraciones.body.accesorios />
                             <livewire:configuraciones.body.revestimiento>
 
                         </div>
