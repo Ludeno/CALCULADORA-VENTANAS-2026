@@ -61,16 +61,16 @@
 
                                 </td>
                                 <td>
-                                    {{ $ventana['dimension_de_la_ventana']['alto'] }}
+                                    {{ $ventana['informe_de_presupuesto']['dimension_de_la_ventana']['alto'] }}
                                 </td>
                                 <td>
-                                    {{ $ventana['dimension_de_la_ventana']['ancho'] }}
+                                    {{ $ventana['informe_de_presupuesto']['dimension_de_la_ventana']['ancho'] }}
                                 </td>
                                 <td>
-                                    {{ $ventana['cantidad'] }}
+                                    {{ $ventana['informe_de_presupuesto']['cantidad'] }}
                                 </td>
                                 <td>
-                                    {{ number_format($ventana['precio_unitario_bs'], 2) }} Bs
+                                    {{ number_format($ventana['informe_de_presupuesto']['precio_unitario_bs'], 2) }} Bs
                                 </td>
                                 <td>
                                     <select class="form-select" aria-label="Default select example">
@@ -106,16 +106,10 @@
                 <div class="card-footer d-flex align-items-center">
 
                     <!-- boton para imprimir e guardar -->
-                    <a href="#" class="btn btn-primary d-none d-sm-inline-block m-2" data-bs-toggle="modal" data-bs-target="#modal-cliente">
+                    <a href="#" class="btn btn-primary d-none d-sm-inline-block m-2" wire:click="guardar_cotizaciones">
                         <i class="ti ti-printer"></i>
                         Guardar e Imprimir
                     </a>
-
-                    <!-- form - window -->
-                    <a href="#" class="btn btn-primary d-sm-none btn-icon" data-bs-toggle="modal"
-                        data-bs-target="#modal-cliente" aria-label="Create new report">
-                    </a>
-                    <!-- end form -->
 
                     <!-- boton para compartir directamente -->
                     <a href="#" class="btn btn-primary d-none d-sm-inline-block m-2">
@@ -137,7 +131,54 @@
         </div>
     </div>
 
-    <!-- formulario para el cliente -->
-    @livewire('cotizacion.body.cliente')
+    <!-- formulario -->
+    <div class="card-body border-bottom py-3">
+
+        <div class="row">
+            <h3>Formulario de Clientes</h3>
+
+            <!-- formulario -->
+            <div class="row">
+                <!-- ci -->
+                <div class="mb-3 col-xl-4">
+                    <label class="form-label">CI</label>
+                    <input type="text" class="form-control" wire:model="ci">
+                    @error('ci') <span class="text-danger">{{ $message }}</span> @enderror
+                </div>
+
+                <!-- nombre -->
+                <div class="mb-3 col-xl-6">
+                    <label class="form-label">Nombre</label>
+                    <input type="text" class="form-control" wire:model="nombre">
+                    @error('nombre') <span class="text-danger">{{ $message }}</span> @enderror
+                </div>
+
+                <!-- apellido paterno -->
+                <div class="mb-3 col-xl-6">
+                    <label class="form-label">Apellido paterno</label>
+                    <input type="text" class="form-control" wire:model="apellido_paterno">
+                    @error('apellido_paterno') <span class="text-danger">{{ $message }}</span> @enderror
+                </div>
+
+                <!-- apellido materno -->
+                <div class="mb-3 col-xl-6">
+                    <label class="form-label">Apellido materno</label>
+                    <input type="text" class="form-control" step="0" wire:model="apellido_materno">
+                    @error('apellido_materno') <span class="text-danger">{{ $message }}</span> @enderror
+                </div>
+
+                <!-- celular -->
+                <div class="mb-3 col-xl-4">
+                    <label class="form-label">Celular</label>
+                    <input type="number" class="form-control" wire:model="celular">
+                    @error('celular') <span class="text-danger">{{ $message }}</span> @enderror
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- end formulario -->
 
 </div>

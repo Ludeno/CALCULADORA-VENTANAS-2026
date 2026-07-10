@@ -2,7 +2,6 @@
 
 namespace App\Livewire\Cotizacion;
 
-use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 use Livewire\Attributes\On;
 
@@ -35,30 +34,7 @@ class Cotizacion extends Component
         $this->cotizaciones[] = $cotizacion;
 
         // se lo enviamos al componente Resultado.php
-        $this->dispatch('cotizacion.lista_actualizada', $cotizacion['informe_de_presupuesto']);
-    }
-
-
-
-    //guardamos cotizacion
-    public function guardar()
-    {
-        $usuario = Auth::user();
-
-        // calculas primero
-        $total_bs = collect($this->cotizaciones)
-            ->sum(fn($c) => $c['informe_de_presupuesto']['precio_unitario_bs'] ?? 0);
-
-        // data ordenado
-        $data = [
-            'usuario_id' => $usuario->id,
-
-            'cotizaciones' => $this->cotizaciones,
-            'total_bs' => $total_bs
-        ];
-
-        // enviamos a la api
-        $this->cotizacion_api->guardar([$data]);
+        $this->dispatch('cotizacion.lista_actualizada', $cotizacion);
     }
 
 
