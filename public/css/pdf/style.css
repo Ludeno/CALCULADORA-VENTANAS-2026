@@ -1,0 +1,270 @@
+/* =========================================================
+   COTIZACIÓN PRELIMINAR DE VENTANAS CORREDIZAS - ESTILOS
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: #e9e9e9;
+  font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+  color: #1a1a1a;
+}
+
+.hoja {
+  max-width: 960px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 28px 32px 20px;
+  border: 1px solid #cfcfcf;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+/* ---------- ENCABEZADO ---------- */
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-icono {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+}
+
+.logo-texto {
+  line-height: 1;
+}
+
+.logo-L {
+  font-size: 34px;
+  font-weight: 800;
+  color: #c0392b;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.logo-nombre {
+  font-size: 26px;
+  font-weight: 800;
+  color: #2d2d2d;
+  font-family: Georgia, 'Times New Roman', serif;
+  letter-spacing: 1px;
+}
+
+.logo-slogan {
+  font-size: 9px;
+  font-weight: 700;
+  color: #444;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+.fecha {
+  font-size: 13px;
+  color: #1a1a1a;
+  margin-top: 6px;
+  white-space: nowrap;
+}
+
+/* ---------- DATOS DEL CLIENTE ---------- */
+.datos-cliente {
+  margin: 10px 0 18px;
+}
+
+.campo {
+  display: flex;
+  gap: 6px;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+
+.etiqueta {
+  font-weight: 700;
+  min-width: 55px;
+}
+
+.valor {
+  color: #1a1a1a;
+}
+
+/* ---------- TITULO ---------- */
+.titulo-cotizacion {
+  border: 1.5px solid #1a1a1a;
+  background: #ffffff;
+  text-align: center;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  padding: 7px 10px;
+  margin-bottom: 16px;
+}
+
+/* ---------- LINEA DE VENTANA ---------- */
+.linea-ventana {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.linea-caja {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #1a1a1a;
+  padding: 5px 10px;
+  gap: 10px;
+}
+
+.linea-etiqueta {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.linea-valor {
+  font-size: 13px;
+  min-width: 24px;
+  text-align: center;
+  border-bottom: 1px solid #999;
+}
+
+.boton-limpiar {
+  background: #d9d9d9;
+  border: 1px solid #8c8c8c;
+  border-radius: 3px;
+  padding: 7px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1a1a1a;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+}
+
+.boton-limpiar:hover {
+  background: #cfcfcf;
+}
+
+/* ---------- TABLA ---------- */
+.tabla-cotizacion {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+
+.tabla-cotizacion th,
+.tabla-cotizacion td {
+  border: 1px solid #7f7f7f;
+  padding: 6px 5px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.tabla-cotizacion thead th {
+  background: #1f3864;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 11.5px;
+  line-height: 1.2;
+}
+
+.col-item {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.col-detalle {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 10px;
+  min-width: 230px;
+}
+
+.detalle-titulo {
+  margin: 0 0 6px;
+  font-weight: 800;
+  text-decoration: underline;
+  font-size: 12.5px;
+}
+
+.detalle-lista {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.detalle-lista li {
+  margin-bottom: 5px;
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+
+/* Franjas alternadas tipo hoja de cálculo */
+.tabla-cotizacion tbody tr:nth-child(even) td:not(.col-item):not(.col-detalle) {
+  background: #fff2cc;
+}
+
+.tabla-cotizacion tbody tr:nth-child(odd) td:not(.col-item):not(.col-detalle) {
+  background: #ffffff;
+}
+
+.celda-error {
+  color: #c00000;
+  font-weight: 700;
+  background: #ffe6e6 !important;
+}
+
+/* ---------- TOTALES ---------- */
+.tabla-cotizacion tfoot td {
+  font-weight: 700;
+  background: #ffffff;
+}
+
+.total-etiqueta {
+  text-align: right;
+  padding-right: 14px;
+}
+
+/* ---------- PIE DE PAGINA ---------- */
+.pie-pagina {
+  border-top: 1px solid #bbb;
+  padding-top: 10px;
+  font-style: italic;
+  font-size: 11px;
+  color: #333;
+}
+
+.pie-pagina p {
+  margin: 2px 0;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 700px) {
+  .hoja {
+    padding: 16px;
+  }
+
+  .encabezado {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .tabla-cotizacion {
+    font-size: 10px;
+  }
+
+  .col-detalle {
+    min-width: 150px;
+  }
+}

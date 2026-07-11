@@ -2,12 +2,25 @@
 
 namespace App\Livewire\Cotizacion\Body;
 
+use App\Services\base\Cotizacion_api;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http;
 use Livewire\Component;
 use Livewire\Attributes\On;
 
 class Resultado extends Component
 {
+    // API ==========================================================
+    protected Cotizacion_api $cotizacion_api;
+
+    public function boot(Cotizacion_api $cotizacion_api)
+    {
+        $this->cotizacion_api = $cotizacion_api;
+    }
+
+
+
+
     // resultados
     public array $presupuesto = [];
     // abrir modal
@@ -42,7 +55,7 @@ class Resultado extends Component
     {
         $this->validate(
             [
-                'ci' => 'required|string',
+                'ci' => 'required',
                 'nombre' => 'required|string',
                 'apellido_paterno' => 'required|string',
                 'apellido_materno' => 'required|string',
@@ -89,23 +102,40 @@ class Resultado extends Component
                     })->toArray()
             ];
 
+
             // enviamos a la api con los datos del cliente y el json de las cotizaciones
-            $test = ([
+            $respuesta = $this->cotizacion_api->guardar([
                 'cliente' => $cliente,
                 'cotizacion' => $cotizacion,
                 'ventanas' => $cotizacion_ventana
             ]);
 
-            dd($test);
 
-            // vaciamos campos 
-            $this->reset([
-                'ci',
-                'nombre',
-                'apellido_paterno',
-                'apellido_materno',
-                'celular'
-            ]);
+            // se la respuesta es true desde la api, recibimos el id de la cotizacion creada en la api
+            if ($respuesta['success']) {
+                // vaciamos campos 
+                $this->reset([
+                    'ci',
+                    'nombre',
+                    'apellido_paterno',
+                    'apellido_materno',
+                    'celular'
+                ]);
+                //vaciamos los campos de cotizacion
+                $this->presupuesto = [];
+                // vaciamos el total
+                $this->total = 0;
+                //
+
+                // mandamos al pdf
+                return redirect()->route(
+                    'pdf.cotizacion',
+                    [
+                        'cotizacion' => $respuesta['cotizaciones_id'],
+                    ]
+                );
+            }
+            //
         } catch (\Exception $e) {
             session()->flash('error', $e->getMessage());
         }

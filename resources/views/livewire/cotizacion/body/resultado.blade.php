@@ -14,17 +14,10 @@
                         <div class="ms-auto d-flex flex-wrap btn-list">
 
                             <!-- boton de añadir -->
-                            <a href="#" class="btn btn-primary d-none d-sm-inline-block" data-bs-toggle="modal"
-                                data-bs-target="#modal-report">
-                                <i class="ti ti-plus"></i>
-                                Realizar Nueva Cotización
-                            </a>
-
-                            <!-- form - window -->
-                            <a href="#" class="btn btn-primary d-sm-none btn-icon" data-bs-toggle="modal"
-                                data-bs-target="#modal-report" aria-label="Create new report">
-                            </a>
-                            <!-- end form -->
+                            <button class="btn btn-primary d-none d-sm-inline-block">
+                                <i class="ti ti-align-box-left-bottom-filled"></i>
+                                Ver todas las cotizaciones
+                            </button>
 
                             <!-- end de boton de añadir -->
 
@@ -106,23 +99,17 @@
                 <div class="card-footer d-flex align-items-center">
 
                     <!-- boton para imprimir e guardar -->
-                    <a href="#" class="btn btn-primary d-none d-sm-inline-block m-2" wire:click="guardar_cotizaciones">
+                    <button class="btn btn-primary d-none d-sm-inline-block m-2" wire:click="guardar_cotizaciones">
                         <i class="ti ti-printer"></i>
                         Guardar e Imprimir
-                    </a>
+                    </button>
 
                     <!-- boton para compartir directamente -->
-                    <a href="#" class="btn btn-primary d-none d-sm-inline-block m-2">
+                    <button class="btn btn-primary d-none d-sm-inline-block m-2">
 
                         <i class="ti ti-share"></i>
                         Compartir directamente
-                    </a>
-
-                    <!-- boton para ver todos los computos metricos y p de todas las ventanas -->
-                    <a href="#" class="btn btn-primary d-none d-sm-inline-block m-2">
-                        <i class="ti ti-clipboard"></i>
-                        Ver todos los C.M. y P.
-                    </a>
+                    </button>
 
                 </div>
                 <!-- end footer card -->
