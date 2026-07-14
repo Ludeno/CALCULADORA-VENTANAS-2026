@@ -15,6 +15,10 @@ Route::middleware([
     config('jetstream.auth_session'),
     'verified',
 ])->group(function () {
+    // bloqueamos la ruta de register
+    Route::get('/register', function () {
+        return view('auth.login');
+    });
     // ruta de la calculadora
     Route::get('/dashboard', function () {
         return view('frontend.cotizacion.index');
