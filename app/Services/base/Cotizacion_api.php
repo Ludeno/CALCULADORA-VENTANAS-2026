@@ -30,4 +30,12 @@ class Cotizacion_api extends ApiService
             ->post($this->apiUrl() . '/id_cotizacion', ['id_cotizacion' => $id_cotizacion])
             ->json();
     }
+
+    // get - obtenemos todas las cotizaciones
+    public function cotizaciones()
+    {
+        return $this->client()
+            ->get($this->apiUrl() . '/cotizaciones')
+            ->json(['cotizaciones']);
+    }
 }
