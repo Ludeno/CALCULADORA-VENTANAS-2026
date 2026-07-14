@@ -157,6 +157,12 @@ return [
         ],
 
         [
+            'text' => 'Ventanas',
+            'url' => 'ventanas',
+            'icon' => 'ti ti-brand-windows',
+        ],
+
+        [
             'text' => 'etc',
             'url' => '#',
             'icon' => 'ti ti-help',

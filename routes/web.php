@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\ConfiguracionController;
 use App\Http\Controllers\Api\CotizacionController;
+use App\Http\Controllers\Api\VentanasController;
 use App\Http\Controllers\Pdf\CotizacionPdfController;
 use App\Http\Controllers\PrecotizacionController;
 use Illuminate\Support\Facades\Route;
@@ -35,6 +36,9 @@ Route::middleware([
 
     // Ruta para las configuraciones
     Route::resource('configuracion', ConfiguracionController::class);
+
+    // Ruta para ver las cotizaciones de ventanas realizadas
+    Route::resource('ventanas', VentanasController::class);
 
     // Ruta de los pdfs 
     Route::get('/pdf/cotizacion/{cotizacion}', [CotizacionPdfController::class, 'generar_pdf'])
