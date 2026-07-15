@@ -47,9 +47,10 @@
                                     </div>
                                 </div>
                                 <div class="col-md-auto mt-2">
-                                    <select class="form-select" aria-label="Default select example">
-                                        <option value="1">Editar</option>
-                                        <option value="2">Eliminar</option>
+                                    <select class="form-select" wire:change="accion($event.target.value)">
+                                        <option value="editar-{{ $cotizacion['id_cotizacion'] }}">Editar</option>
+                                        <option value="eliminar-{{ $cotizacion['id_cotizacion'] }}">Eliminar</option>
+                                        <option value="pdf-{{ $cotizacion['id_cotizacion'] }}">Ver pdf</option>
                                     </select>
                                 </div>
                             </div>
