@@ -14,10 +14,10 @@
                         <div class="ms-auto d-flex flex-wrap btn-list">
 
                             <!-- boton de añadir -->
-                            <button class="btn btn-primary d-none d-sm-inline-block">
+                            <a href="{{  route('ventanas.index') }}" class="btn btn-primary d-none d-sm-inline-block">
                                 <i class="ti ti-align-box-left-bottom-filled"></i>
                                 Ver todas las cotizaciones
-                            </button>
+                            </a>
 
                             <!-- end de boton de añadir -->
 

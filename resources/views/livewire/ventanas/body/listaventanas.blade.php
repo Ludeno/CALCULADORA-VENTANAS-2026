@@ -16,12 +16,26 @@
                         <div class="card-body ps-0">
                             <div class="row">
                                 <div class="col">
-                                    <h3 class="mb-0"><a href="#">$cotizacion['id_cliente']</a></h3>
+                                    <h3 class="mb-0">
+                                        <a href="#">
+                                            {{ $cotizacion['clientes']['apellido_paterno'] }}
+                                            {{ $cotizacion['clientes']['apellido_materno'] }}
+                                            {{ $cotizacion['clientes']['nombre']  }}
+                                        </a>
+                                    </h3>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md">
                                     <div class="mt-3 list-inline list-inline-dots mb-0 text-secondary">
+                                        <div class="list-inline-item">
+                                            <i class="ti ti-id-badge-2"></i>
+                                            {{ $cotizacion['clientes']['ci'] }}
+                                        </div>
+                                        <div class="list-inline-item">
+                                            <i class="ti ti-phone"></i>
+                                            {{ $cotizacion['clientes']['celular'] }}
+                                        </div>
                                         <div class="list-inline-item">
                                             <i class="ti ti-report-money"></i>
                                             {{ $cotizacion['total_bs'] }} Bs
