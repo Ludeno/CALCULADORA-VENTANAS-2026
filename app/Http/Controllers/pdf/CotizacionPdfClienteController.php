@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\pdf;
+namespace App\Http\Controllers\Pdf;
 
 use App\Http\Controllers\Controller;
 
