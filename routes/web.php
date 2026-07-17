@@ -8,9 +8,14 @@ use App\Http\Controllers\Pdf\CotizacionPdfController;
 use App\Http\Controllers\Pdf\ICPerfilesYVidriosPdfController;
 use App\Http\Controllers\PrecotizacionController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 
 Route::get('/', function () {
-    return view('auth.login');
+    if (Auth::check()) {
+        return redirect('/dashboard');
+    }
+
+    return redirect('/login');
 });
 
 Route::middleware([
