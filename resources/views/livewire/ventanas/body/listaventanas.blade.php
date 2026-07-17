@@ -18,7 +18,7 @@
                                 <div class="col">
                                     <h3 class="mb-0">
                                         <a href="#">
-                                            {{ $cotizacion['id_cotizacion'] }} - 
+                                            {{ $cotizacion['id_cotizacion'] }} -
                                             {{ $cotizacion['clientes']['apellido_paterno'] }}
                                             {{ $cotizacion['clientes']['apellido_materno'] }}
                                             {{ $cotizacion['clientes']['nombre']  }}
@@ -48,15 +48,31 @@
                                     </div>
                                 </div>
                                 <div class="col-md-auto mt-2">
-                                    <select class="form-select" wire:change="accion($event.target.value)">
-                                         <option value="">Seleccione una opcion</option>
-                                        <option value="editar-{{ $cotizacion['id_cotizacion'] }}">Editar</option>
-                                        <option value="eliminar-{{ $cotizacion['id_cotizacion'] }}">Eliminar</option>
-                                        <option value="pdf-{{ $cotizacion['id_cotizacion'] }}">Pdf Completo</option>
-                                    </select>
+                                    <!-- boton para editar -->
+                                    <a href="#"
+                                        class="btn btn-primary mt-2">
+                                        Editar
+                                    </a>
+
+                                    <!-- pdf cliente -->
+                                    <a href="{{ route('pdf.cotizacion_cliente', $cotizacion['id_cotizacion']) }}"
+                                        target="_blank"
+                                        class="btn btn-success mt-2">
+                                        PDF Cliente
+                                    </a>
 
                                     <!-- boton para el pdf  -->
-                                    <button class="btn btn-primary mt-2" wire:click="pdf({{ $cotizacion['id_cotizacion'] }})">PDF</button>
+                                    <a href="{{ route('pdf.cotizacion', $cotizacion['id_cotizacion']) }}"
+                                        target="_blank"
+                                        class="btn btn-purple mt-2">
+                                        PDF Completo
+                                    </a>
+
+                                    <!-- boton para elimanar -->
+                                    <a href="#"
+                                        class="btn btn-red mt-2">
+                                        Eliminar
+                                    </a>
                                 </div>
                             </div>
                         </div>

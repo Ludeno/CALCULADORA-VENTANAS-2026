@@ -3,15 +3,16 @@
 namespace App\Http\Controllers\Pdf;
 
 use App\Http\Controllers\Controller;
-use App\Services\base\Cotizacion_api;
 use Barryvdh\DomPDF\Facade\Pdf;
-use Illuminate\Http\Request;
 
 
 // API ============================================
-use App\Livewire\Cotizacion\Cotizacion;
+use App\Services\base\Cotizacion_api;
+
+// otros servicios
 use Carbon\Carbon;
 use Illuminate\Support\Str;
+
 
 class CotizacionPdfController extends Controller
 {
@@ -20,7 +21,7 @@ class CotizacionPdfController extends Controller
         private Cotizacion_api $cotizacion_api
     ) {}
 
-    // recibimos datos desde el livewire(componente) de resultados 
+    // recibimos la id_cotizacion
     public function generar_pdf(int $id_cotizacion)
     {
         // enviamos a la api el id_vetana recibido desde el componente de resultados

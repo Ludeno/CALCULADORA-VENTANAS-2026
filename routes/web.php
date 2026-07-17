@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\ConfiguracionController;
 use App\Http\Controllers\Api\CotizacionController;
 use App\Http\Controllers\Api\VentanasController;
+use App\Http\Controllers\pdf\CotizacionPdfClienteController;
 use App\Http\Controllers\Pdf\CotizacionPdfController;
 use App\Http\Controllers\PrecotizacionController;
 use Illuminate\Support\Facades\Route;
@@ -40,7 +41,11 @@ Route::middleware([
     // Ruta para ver las cotizaciones de ventanas realizadas
     Route::resource('ventanas', VentanasController::class);
 
-    // Ruta de los pdfs 
+    // Ruta para el pdf de una cotizacion - general
     Route::get('/pdf/cotizacion/{cotizacion}', [CotizacionPdfController::class, 'generar_pdf'])
         ->name('pdf.cotizacion');
+
+    // Ruta para el pdf de una cotizacion - para el cliente
+    Route::get('/pdf/cotizacion_cliente/{cotizacion}', [CotizacionPdfClienteController::class, 'generar_pdf_cliente'])
+        ->name('pdf.cotizacion_cliente');
 });

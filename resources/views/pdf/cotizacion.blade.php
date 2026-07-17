@@ -297,7 +297,7 @@
                 </svg>
                 <div class="logo-texto">
                     <span class="logo-L">L</span><span class="logo-nombre">UDEÑO</span>
-                    <div class="logo-slogan">INGENIERÍA CIVIL Y CARPINTERÍA METÁLICA</div>
+                    <div class="logo-slogan">ARTE DISEÑO EN ALUMINIO</div>
                 </div>
             </div>
             <div class="fecha">{{ $fecha }}</div>
