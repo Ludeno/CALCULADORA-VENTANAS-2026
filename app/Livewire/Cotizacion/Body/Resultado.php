@@ -49,6 +49,19 @@ class Resultado extends Component
 
 
 
+    // metodo para borrar un presupuesto del arreglo 
+    public function borrar_presupuesto(int $index){
+        unset($this->presupuesto[$index]);
+
+        // reindexamos el arreglo
+        $this->presupuesto = array_values($this->presupuesto);
+
+        // reclaculamos el total
+        $this->total = collect($this->presupuesto)
+            ->sum(fn($p) => $p['informe_de_presupuesto']['precio_unitario_bs'] ?? 0);
+    }
+
+
 
     // BTN guardamos cotizacion
     public function guardar_cotizaciones()

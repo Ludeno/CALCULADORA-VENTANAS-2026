@@ -48,7 +48,7 @@
                         <tbody>
 
                             <!-- los resultados aca -->
-                            @foreach($presupuesto as $ventana)
+                            @foreach($presupuesto as $index =>$ventana)
                             <tr>
                                 <td>
 
@@ -67,10 +67,12 @@
                                 </td>
                                 <td>
                                     <!-- boton para borrar -->
-                                    <a href="#"
+                                    <button
+                                        type="button"
+                                        wire:click="borrar_presupuesto({{ $index }})"
                                         class="btn btn-red mt-2">
                                         Borrar
-                                    </a>
+                                    </button>
                                 </td>
                             </tr>
                             @endforeach
