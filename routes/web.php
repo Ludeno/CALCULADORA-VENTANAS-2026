@@ -3,9 +3,9 @@
 use App\Http\Controllers\Api\ConfiguracionController;
 use App\Http\Controllers\Api\CotizacionController;
 use App\Http\Controllers\Api\VentanasController;
-use App\Http\Controllers\pdf\CotizacionPdfClienteController;
+use App\Http\Controllers\Pdf\CotizacionPdfClienteController;
 use App\Http\Controllers\Pdf\CotizacionPdfController;
-use App\Http\Controllers\pdf\ICPerfilesYVidriosPdfController;
+use App\Http\Controllers\Pdf\ICPerfilesYVidriosPdfController;
 use App\Http\Controllers\PrecotizacionController;
 use Illuminate\Support\Facades\Route;
 
