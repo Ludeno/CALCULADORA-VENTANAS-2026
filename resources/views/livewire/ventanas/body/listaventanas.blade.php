@@ -68,6 +68,13 @@
                                         PDF Completo
                                     </a>
 
+                                    <!-- boton para ver el informe de corte de perfiles y vidrios -->
+                                    <a href="{{ route('pdf.ic_perfiles_y_vidrios', $cotizacion['id_cotizacion']) }}"
+                                        target="_blank"
+                                        class="btn btn-azure mt-2">
+                                        Inf. de Cortes
+                                    </a>
+
                                     <!-- boton para elimanar -->
                                     <a href="#"
                                         class="btn btn-red mt-2">

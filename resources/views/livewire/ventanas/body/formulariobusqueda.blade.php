@@ -3,7 +3,7 @@
     <form action="./" method="get" autocomplete="off" novalidate="" class="sticky-top m-3">
 
         <!-- busqueda general -->
-        <div class="form-label">Busuqeda general</div>
+        <div class="form-label">Busqueda general</div>
         <div class="mb-4">
             <div class="input-icon">
                 <span class="input-icon-addon">
@@ -14,14 +14,14 @@
         </div>
 
         <!-- busqueda ordenada en descendente o acendente -->
-        <div class="form-label">Ordenadar por:</div>
+        <!-- <div class="form-label">Ordenadar por:</div>
         <div class="mb-4">
             <label class="form-check form-switch form-switch-3">
                 <input class="form-check-input" type="checkbox">
                 <span class="form-check-label form-check-label-on">Acendente</span>
                 <span class="form-check-label form-check-label-off">Descendente</span>
             </label>
-        </div>
+        </div> -->
 
         <!-- busqueda por rango -->
         <div class="form-label">Buscar por rango de fecha</div>

@@ -27,28 +27,6 @@ class Listaventanas extends Component
 
 
 
-    // metodo que recibe la id_cotizacion dependiendo de lo que se envia en el select
-    public function accion(string $valor)
-    {
-        [$accion, $id_cotizacion] = explode('-', $valor);
-        switch ($accion) {
-            case 'editar':
-                break;
-            case 'eliminar':
-                break;
-            case 'pdf':
-                // mandamos la id_cotizacion al controlador CotizacionPdfController.php
-                return redirect()->route(
-                    'pdf.cotizacion',
-                    [
-                        'cotizacion' => (int) $id_cotizacion
-                    ]
-                );
-        }
-    }
-
-
-
     // renderizador de la vista
     public function render()
     {

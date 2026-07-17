@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\CotizacionController;
 use App\Http\Controllers\Api\VentanasController;
 use App\Http\Controllers\pdf\CotizacionPdfClienteController;
 use App\Http\Controllers\Pdf\CotizacionPdfController;
+use App\Http\Controllers\pdf\ICPerfilesYVidriosPdfController;
 use App\Http\Controllers\PrecotizacionController;
 use Illuminate\Support\Facades\Route;
 
@@ -48,4 +49,8 @@ Route::middleware([
     // Ruta para el pdf de una cotizacion - para el cliente
     Route::get('/pdf/cotizacion_cliente/{cotizacion}', [CotizacionPdfClienteController::class, 'generar_pdf_cliente'])
         ->name('pdf.cotizacion_cliente');
+
+    // Ruta para el pdf de los informes de corte de perfiles y vidrios
+    Route::get('/pdf/ic_perfiles_vidrios/{cotizacion}', [ICPerfilesYVidriosPdfController::class, 'ic_perfiles_y_vidrios_pdf'])
+        ->name('pdf.ic_perfiles_y_vidrios');
 });

@@ -41,8 +41,8 @@
                                 <th rowspan="2">Acciones</th>
                             </tr>
                             <tr>
-                                <th>Alto(cm)</th>
-                                <th>Ancho(cm)</th>
+                                <th>Alto(M)</th>
+                                <th>Ancho(M)</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -66,12 +66,11 @@
                                     {{ number_format($ventana['informe_de_presupuesto']['precio_unitario_bs'], 2) }} Bs
                                 </td>
                                 <td>
-                                    <select class="form-select" aria-label="Default select example">
-                                        <option value="1">Editar</option>
-                                        <option value="2">Eliminar</option>
-                                        <option value="3">Ver Computos Metricos</option>
-                                        <option value="4">ver P</option>
-                                    </select>
+                                    <!-- boton para borrar -->
+                                    <a href="#"
+                                        class="btn btn-red mt-2">
+                                        Borrar
+                                    </a>
                                 </td>
                             </tr>
                             @endforeach
@@ -83,10 +82,10 @@
                                 <td colspan="4" style="text-align: end;">Costo total en Bolivianos</td>
                                 <td>{{ number_format($total, 2) }} Bs</td>
                             </tr>
-                            <tr>
+                            <!-- <tr>
                                 <td colspan="4" style="text-align: end;">Costo total en Dolares</td>
                                 <td></td>
-                            </tr>
+                            </tr> -->
                             <!-- fin de los totales -->
 
                             </tr>
@@ -122,7 +121,7 @@
     <div class="card-body border-bottom py-3">
 
         <div class="row">
-            <h3>Formulario de Clientes</h3>
+            <h3>Formulario de Cliente</h3>
 
             <!-- formulario -->
             <div class="row">

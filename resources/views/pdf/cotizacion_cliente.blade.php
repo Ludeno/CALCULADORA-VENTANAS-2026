@@ -434,7 +434,7 @@
             <thead>
                 <tr>
                     <th style="color: #d63939;" rowspan="2">DETALLE DE CONTRATO</th>
-                    <th >DETALLE DE CONTRATO</th>
+                    <th>DETALLE DE CONTRATO</th>
                 </tr>
             </thead>
             <tbody>
@@ -456,9 +456,9 @@
 
         <!-- PIE DE PAGINA -->
         <footer class="pie-pagina">
-            <p>Dirección: El Alto, Zona Villa Dolores Av. Antefagasta</p>
-            <p>Esq. Calle 10 N° 328 Cel. 70147130_70546730</p>
-            <p>Email ludenoruben@gmail.com</p>
+            <p>Dirección: El Alto, Zona Villa Exaltación 2da Sección</p>
+            <p>Cel. 70147130_70546730</p>
+            <p>Email sistemaslud1@gmail.com</p>
         </footer>
 
     </div>

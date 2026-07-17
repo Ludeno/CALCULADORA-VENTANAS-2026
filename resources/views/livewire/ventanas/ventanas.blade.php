@@ -2,7 +2,7 @@
 
     <div class="container-xl">
         <div class="row g-4">
-            <div class="col-md-3">
+            <div class="col-xl-3">
 
                 <!-- buscador -->
                 <div class="position-sticky" style="top: 20px;">
@@ -10,7 +10,7 @@
                 </div>
 
             </div>
-            <div class="col-md-9">
+            <div class="col-xl-9">
 
                 <!-- Ventanas -->
                 <livewire:ventanas.body.listaventanas />
