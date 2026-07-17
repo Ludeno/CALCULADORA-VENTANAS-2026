@@ -5,8 +5,277 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cotización Preliminar de Ventanas Corredizas</title>
-     <style>
-        {!! file_get_contents(public_path('css/pdf/style.css')) !!}
+    <style>
+        /* =========================================================
+        COTIZACIÓN PRELIMINAR DE VENTANAS CORREDIZAS - ESTILOS
+        ========================================================= */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0px;
+            background: white;
+            font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+            color: #1a1a1a;
+        }
+
+        .hoja {
+            max-width: 960px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 28px 32px 20px;
+            /* border: 1px solid #cfcfcf; */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        /* ---------- ENCABEZADO ---------- */
+        .encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 18px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icono {
+            width: 52px;
+            height: 52px;
+            flex-shrink: 0;
+        }
+
+        .logo-texto {
+            line-height: 1;
+        }
+
+        .logo-L {
+            font-size: 34px;
+            font-weight: 800;
+            color: #c0392b;
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+
+        .logo-nombre {
+            font-size: 26px;
+            font-weight: 800;
+            color: #2d2d2d;
+            font-family: Georgia, 'Times New Roman', serif;
+            letter-spacing: 1px;
+        }
+
+        .logo-slogan {
+            font-size: 9px;
+            font-weight: 700;
+            color: #444;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        .fecha {
+            font-size: 13px;
+            color: #1a1a1a;
+            margin-top: 6px;
+            white-space: nowrap;
+        }
+
+        /* ---------- DATOS DEL CLIENTE ---------- */
+        .datos-cliente {
+            margin: 10px 0 18px;
+        }
+
+        .campo {
+            display: flex;
+            gap: 6px;
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+
+        .etiqueta {
+            font-weight: 700;
+            min-width: 55px;
+        }
+
+        .valor {
+            color: #1a1a1a;
+        }
+
+        /* ---------- TITULO ---------- */
+        .titulo-cotizacion {
+            border: 1.5px solid #1a1a1a;
+            background: #ffffff;
+            text-align: center;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            padding: 7px 10px;
+            margin-bottom: 16px;
+        }
+
+        /* ---------- LINEA DE VENTANA ---------- */
+        .linea-ventana {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .linea-caja {
+            display: flex;
+            align-items: center;
+            border: 1.5px solid #1a1a1a;
+            padding: 5px 10px;
+            gap: 10px;
+        }
+
+        .linea-etiqueta {
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .linea-valor {
+            font-size: 13px;
+            min-width: 24px;
+            text-align: center;
+            border-bottom: 1px solid #999;
+        }
+
+        .boton-limpiar {
+            background: #d9d9d9;
+            border: 1px solid #8c8c8c;
+            border-radius: 3px;
+            padding: 7px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #1a1a1a;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+        }
+
+        .boton-limpiar:hover {
+            background: #cfcfcf;
+        }
+
+        /* ---------- TABLA ---------- */
+        .tabla-cotizacion {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            margin-bottom: 16px;
+        }
+
+        .tabla-cotizacion th,
+        .tabla-cotizacion td {
+            border: 1px solid #7f7f7f;
+            padding: 6px 5px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .tabla-cotizacion thead th {
+            background: #1f3864;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 11.5px;
+            line-height: 1.2;
+        }
+
+        .col-item {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .col-detalle {
+            text-align: left;
+            vertical-align: top;
+            padding: 8px 10px;
+            min-width: 230px;
+        }
+
+        .detalle-titulo {
+            margin: 0 0 6px;
+            font-weight: 800;
+            text-decoration: underline;
+            font-size: 12.5px;
+        }
+
+        .detalle-lista {
+            margin: 0;
+            padding-left: 16px;
+        }
+
+        .detalle-lista li {
+            margin-bottom: 5px;
+            font-size: 11.5px;
+            line-height: 1.3;
+        }
+
+        /* Franjas alternadas tipo hoja de cálculo */
+        .tabla-cotizacion tbody tr:nth-child(even) td:not(.col-item):not(.col-detalle) {
+            background: #fff2cc;
+        }
+
+        .tabla-cotizacion tbody tr:nth-child(odd) td:not(.col-item):not(.col-detalle) {
+            background: #ffffff;
+        }
+
+        .celda-error {
+            color: #c00000;
+            font-weight: 700;
+            background: #ffe6e6 !important;
+        }
+
+        /* ---------- TOTALES ---------- */
+        .tabla-cotizacion tfoot td {
+            font-weight: 700;
+            background: #ffffff;
+        }
+
+        .total-etiqueta {
+            text-align: right;
+            padding-right: 14px;
+        }
+
+        /* ---------- PIE DE PAGINA ---------- */
+        .pie-pagina {
+            border-top: 1px solid #bbb;
+            padding-top: 10px;
+            font-style: italic;
+            font-size: 11px;
+            color: #333;
+        }
+
+        .pie-pagina p {
+            margin: 2px 0;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 700px) {
+            .hoja {
+                padding: 16px;
+            }
+
+            .encabezado {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .tabla-cotizacion {
+                font-size: 10px;
+            }
+
+            .col-detalle {
+                min-width: 150px;
+            }
+        }
     </style>
 </head>
 
@@ -31,27 +300,40 @@
                     <div class="logo-slogan">INGENIERÍA CIVIL Y CARPINTERÍA METÁLICA</div>
                 </div>
             </div>
-            <div class="fecha">El Alto, 23 de Septiembre de 2022</div>
+            <div class="fecha">{{ $fecha }}</div>
         </header>
 
         <!-- DATOS DEL CLIENTE -->
         <section class="datos-cliente">
-            <div class="campo"><span class="etiqueta">Cliente:</span><span class="valor">-</span></div>
-            <div class="campo"><span class="etiqueta">Cel.:</span><span class="valor">-</span></div>
-            <div class="campo"><span class="etiqueta">Lugar:</span><span class="valor">-</span></div>
+            <div class="campo"><span class="etiqueta">CI:</span>
+                <span class="valor">
+                    {{ $datos['clientes']['ci'] }}
+                </span>
+            </div>
+            <div class="campo"><span class="etiqueta">Cliente:</span>
+                <span class="valor">
+                    {{ $datos['clientes']['nombre'] }}
+                    {{ $datos['clientes']['apellido_paterno'] }}
+                    {{ $datos['clientes']['apellido_materno'] }}
+                </span>
+            </div>
+            <div class="campo"><span class="etiqueta">Cel.:</span>
+                <span class="valor">
+                    {{ $datos['clientes']['celular'] }}
+                </span>
+            </div>
         </section>
 
         <!-- TITULO -->
         <div class="titulo-cotizacion">COTIZACIÓN PRELIMINAR DE VENTANAS CORREDIZAS</div>
 
         <!-- LINEA DE VENTANA -->
-        <div class="linea-ventana">
+        <!-- <div class="linea-ventana">
             <div class="linea-caja">
                 <span class="linea-etiqueta">LÍNEA DE LA VENTANA:</span>
                 <span class="linea-valor">20</span>
             </div>
-            <button class="boton-limpiar" type="button">LIMPIAR TABLA</button>
-        </div>
+        </div> -->
 
         <!-- TABLA -->
         <table class="tabla-cotizacion">
@@ -74,8 +356,9 @@
             </thead>
             <tbody>
                 <tr>
-                    <td rowspan="12" class="col-item">1</td>
-                    <td rowspan="12" class="col-detalle">
+                    <td rowspan="{{ max(12, count($datos['ventanas'])) }}" class="col-item">1</td>
+
+                    <td rowspan="{{ max(12, count($datos['ventanas'])) }}" class="col-detalle">
                         <p class="detalle-titulo">VENTANA CORREDIZA</p>
                         <ul class="detalle-lista">
                             <li>Perfil de aluminio con 1.2 de espesor.</li>
@@ -85,135 +368,56 @@
                             <li>Quincallería de primera calidad.</li>
                         </ul>
                     </td>
+
+                    <!-- primara ventana -->
                     <td>1</td>
-                    <td>1.67</td>
-                    <td>2.00</td>
-                    <td>2</td>
-                    <td>Incoloro</td>
-                    <td>1.00</td>
-                    <td>3.34</td>
-                    <td>1,385.09</td>
+                    <td>{{ $ventanas[0]['informe_de_presupuesto']['dimension_de_la_ventana']['alto'] }}</td>
+                    <td>{{ $ventanas[0]['informe_de_presupuesto']['dimension_de_la_ventana']['ancho'] }}</td>
+                    <td>{{ $ventanas[0]['informe_de_presupuesto']['nro_de_hojas'] }}</td>
+                    <td>{{ $ventanas[0]['computos_metricos_cm']['cabecera']['tipo_de_vidrio'] }}</td>
+                    <td>{{ $ventanas[0]['informe_de_presupuesto']['cantidad'] }}</td>
+                    <td>{{ $ventanas[0]['informe_de_presupuesto']['area_de_la_superficie_m2'] }}</td>
+                    <td>{{ number_format($datos['ventanas'][0]['informe_de_presupuesto']['precio_unitario_bs'], 2, ',', '.') }}</td>
                 </tr>
-                <tr>
-                    <td>2</td>
-                    <td>1.20</td>
-                    <td>1.10</td>
-                    <td>2</td>
-                    <td>Incoloro</td>
-                    <td>2.00</td>
-                    <td>1.32</td>
-                    <td>1,106.40</td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td>1.30</td>
-                    <td>1.20</td>
-                    <td>2</td>
-                    <td>Incoloro</td>
-                    <td>3.00</td>
-                    <td>1.56</td>
-                    <td>1,714.52</td>
-                </tr>
-                <tr>
-                    <td>4</td>
-                    <td>1.40</td>
-                    <td>1.30</td>
-                    <td>2</td>
-                    <td>Incoloro</td>
-                    <td>4.00</td>
-                    <td>1.82</td>
-                    <td class="celda-error">######</td>
-                </tr>
-                <tr>
-                    <td>5</td>
-                    <td>1.50</td>
-                    <td>1.40</td>
-                    <td>3</td>
-                    <td>Incoloro</td>
-                    <td>5.00</td>
-                    <td>2.10</td>
-                    <td>3,659.13</td>
-                </tr>
-                <tr>
-                    <td>6</td>
-                    <td>1.60</td>
-                    <td>1.50</td>
-                    <td>3</td>
-                    <td>Incoloro</td>
-                    <td>6.00</td>
-                    <td>2.40</td>
-                    <td class="celda-error">######</td>
-                </tr>
-                <tr>
-                    <td>7</td>
-                    <td>1.70</td>
-                    <td>1.60</td>
-                    <td>3</td>
-                    <td>Incoloro</td>
-                    <td>7.00</td>
-                    <td>2.72</td>
-                    <td class="celda-error">######</td>
-                </tr>
-                <tr>
-                    <td>8</td>
-                    <td>1.80</td>
-                    <td>1.70</td>
-                    <td>4</td>
-                    <td>Incoloro</td>
-                    <td>8.00</td>
-                    <td>3.06</td>
-                    <td class="celda-error">######</td>
-                </tr>
-                <tr>
-                    <td>9</td>
-                    <td>1.90</td>
-                    <td>1.80</td>
-                    <td>4</td>
-                    <td>Incoloro</td>
-                    <td>9.00</td>
-                    <td>3.42</td>
-                    <td class="celda-error">######</td>
-                </tr>
-                <tr>
-                    <td>10</td>
-                    <td>2.00</td>
-                    <td>1.90</td>
-                    <td>4</td>
-                    <td>Incoloro</td>
-                    <td>10.00</td>
-                    <td>3.80</td>
-                    <td class="celda-error">######</td>
-                </tr>
-                <tr>
-                    <td>11</td>
-                    <td>2.00</td>
-                    <td>2.00</td>
-                    <td>4</td>
-                    <td>Incoloro</td>
-                    <td>11.00</td>
-                    <td>4.00</td>
-                    <td>5,613.86</td>
-                </tr>
-                <tr>
-                    <td>12</td>
-                    <td>1.00</td>
-                    <td>1.00</td>
-                    <td>4</td>
-                    <td>Incoloro</td>
-                    <td>12.00</td>
-                    <td>0.00</td>
-                    <td class="celda-error">######</td>
-                </tr>
+
+                <!-- resto de ventanas  -->
+                @for($i = 1; $i < count($ventanas); $i++)
+                    <tr>
+                    <td>{{ $i + 1 }}</td>
+                    <td>{{ $ventanas[$i]['informe_de_presupuesto']['dimension_de_la_ventana']['alto'] }}</td>
+                    <td>{{ $ventanas[$i]['informe_de_presupuesto']['dimension_de_la_ventana']['ancho'] }}</td>
+                    <td>{{ $ventanas[$i]['informe_de_presupuesto']['nro_de_hojas'] }}</td>
+                    <td>{{ $ventanas[$i]['computos_metricos_cm']['cabecera']['tipo_de_vidrio'] }}</td>
+                    <td>{{ $ventanas[$i]['informe_de_presupuesto']['cantidad'] }}</td>
+                    <td>{{ $ventanas[$i]['informe_de_presupuesto']['area_de_la_superficie_m2'] }}</td>
+                    <td>{{ number_format($datos['ventanas'][$i]['informe_de_presupuesto']['precio_unitario_bs'], 2, ',', '.') }}</td>
+                    </tr>
+                    @endfor
+
+                    <!-- completar hasta 12 filas -->
+                    @for($i = count($ventanas); $i < 12; $i++)
+                        <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        </tr>
+                        @endfor
+
             </tbody>
             <tfoot>
                 <tr>
-                    <td colspan="8" class="total-etiqueta">Costo Total en Bolivianos</td>
-                    <td class="celda-error">######</td>
+                    <td colspan="9" class="total-etiqueta">Costo Total en Bolivianos</td>
+                    <td class="celda-error">{{ number_format($datos['total_bs'], 2, ',', '.') }}</td>
                 </tr>
-                <tr>
-                    <td colspan="8" class="total-etiqueta">Costo Total en Dólares</td>
+                <!-- <tr>
+                    <td colspan="9" class="total-etiqueta">Costo Total en Dólares</td>
                     <td class="celda-error">######</td>
-                </tr>
+                </tr> -->
             </tfoot>
         </table>
 

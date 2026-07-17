@@ -18,6 +18,7 @@
                                 <div class="col">
                                     <h3 class="mb-0">
                                         <a href="#">
+                                            {{ $cotizacion['id_cotizacion'] }} - 
                                             {{ $cotizacion['clientes']['apellido_paterno'] }}
                                             {{ $cotizacion['clientes']['apellido_materno'] }}
                                             {{ $cotizacion['clientes']['nombre']  }}
@@ -42,16 +43,20 @@
                                         </div>
                                         <div class="list-inline-item">
                                             <i class="ti ti-calendar-event"></i>
-                                            {{ $cotizacion['created_at'] }}
+                                            {{ \Carbon\Carbon::parse($cotizacion['created_at'])->format('Y-m-d') }}
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-md-auto mt-2">
                                     <select class="form-select" wire:change="accion($event.target.value)">
+                                         <option value="">Seleccione una opcion</option>
                                         <option value="editar-{{ $cotizacion['id_cotizacion'] }}">Editar</option>
                                         <option value="eliminar-{{ $cotizacion['id_cotizacion'] }}">Eliminar</option>
-                                        <option value="pdf-{{ $cotizacion['id_cotizacion'] }}">Ver pdf</option>
+                                        <option value="pdf-{{ $cotizacion['id_cotizacion'] }}">Pdf Completo</option>
                                     </select>
+
+                                    <!-- boton para el pdf  -->
+                                    <button class="btn btn-primary mt-2" wire:click="pdf({{ $cotizacion['id_cotizacion'] }})">PDF</button>
                                 </div>
                             </div>
                         </div>
