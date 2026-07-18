@@ -12,7 +12,6 @@ use App\Services\base\Revestimiento_api;
 
 class Revestimiento extends Component
 {
-
     // variables
     public $revestimientos = [];
 

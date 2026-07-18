@@ -15,13 +15,13 @@
                         <div class="ms-auto d-flex flex-wrap btn-list">
 
                             <!-- boton de añadir -->
-                            <a href="#" class="btn btn-primary d-none d-sm-inline-block" data-bs-toggle="modal"
+                            <a href="#" class="btn btn-cyan d-sm-inline-block" data-bs-toggle="modal"
                                 data-bs-target="#modal-report">
                                 <i class="ti ti-plus"></i>
                                 Nuevo Revestimiento
                             </a>
                             <!-- report  -->
-                            <a href="#" class="btn btn-primary d-sm-none btn-icon" data-bs-toggle="modal"
+                            <a href="#" class="btn btn-primary d-none d-sm-none btn-icon" data-bs-toggle="modal"
                                 data-bs-target="#modal-report" aria-label="Create new report">
                             </a>
                             <!-- end report  -->
@@ -41,7 +41,7 @@
                     <table class="table table-vcenter table-selectable">
                         <thead>
                             <tr>
-                                
+
                                 <th>
                                     N°
                                 </th>
@@ -54,32 +54,35 @@
                                 <th>
                                     Precio Unitario
                                 </th>
-                                <!-- opciones de acciones -->
                                 <th>
                                     Acciones
                                 </th>
-
                             </tr>
                         </thead>
                         <tbody class="table-tbody">
 
                             @foreach ($revestimientos as $revestimiento)
                             <tr>
-                                <td></td>
+                                <td>{{ $revestimiento['id_precio_vidrio'] }}</td>
 
                                 <td>{{ $revestimiento['tipo_vidrio'] }}</td>
 
-                                <td></td>
-
-                                <td>{{ $revestimiento['precio'] }} Bs</td>
+                                <td>LAMINA 4 mm</td>
 
                                 <td>
-                                    <select class="form-select" aria-label="Default select example">
-                                        <option value="1">Editar</option>
-                                        <option value="2">Eliminar</option>
-                                    </select>
+                                    <div class="input-group mb-2">
+                                        <span class="input-group-text"> Bs </span>
+                                        <input type="text" class="form-control" value="{{ $revestimiento['precio'] }}">
+                                    </div>
                                 </td>
 
+                                <td>
+                                    <!-- boton para editar(actualizar) -->
+                                    <a href="#"
+                                        class="btn btn-cyan mt-2">
+                                        Actualizar
+                                    </a>
+                                </td>
                             </tr>
                             @endforeach
 

@@ -16,6 +16,20 @@
                         <!-- card body -->
                         <div class="card-body border-bottom py-3">
 
+                            <h3>Configuraciones de Materia Prima</h3>
+
+                            <!-- configuracion de materia prima -->
+                            <livewire:configuraciones.body.perfileria />
+                            <livewire:configuraciones.body.accesorios />
+                            <livewire:configuraciones.body.revestimiento />
+
+                            <hr>
+
+                            <!-- configuracion de dolares -->
+                            <livewire:configuraciones.body.cambiodolares />
+
+                            <hr>
+
                             <!-- descuentos l20 -->
                             <div class="row">
                                 <div class="col-xl-6">
@@ -36,20 +50,6 @@
                                     <livewire:configuraciones.body.descuentosvidriol25 />
                                 </div>
                             </div>
-
-                            <hr>
-
-                            <!-- configuracion de dolares -->
-                            <livewire:configuraciones.body.cambiodolares />
-
-                            <hr>
-
-                            <h3>Configuraciones de Materia Prima</h3>
-
-                            <!-- configuracion de materia prima -->
-                            <livewire:configuraciones.body.perfileria />
-                            <livewire:configuraciones.body.accesorios />
-                            <livewire:configuraciones.body.revestimiento>
 
                         </div>
                         <!-- end card body -->

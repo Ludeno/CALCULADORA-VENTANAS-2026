@@ -15,7 +15,7 @@
                         <div class="ms-auto d-flex flex-wrap btn-list">
 
                             <!-- boton de añadir -->
-                            <a href="#" class="btn btn-primary d-none d-sm-inline-block" data-bs-toggle="modal"
+                            <a href="#" class="btn btn-cyan d-none d-sm-inline-block" data-bs-toggle="modal"
                                 data-bs-target="#modal-report">
                                 <i class="ti ti-plus"></i>
                                 Nueva Perfileria
@@ -38,7 +38,6 @@
                     <table class="table table-vcenter table-selectable">
                         <thead>
                             <tr>
-                                <th class="w-1"></th>
                                 <th>
                                     N°
                                 </th>
@@ -51,35 +50,33 @@
                                 <th>
                                     Precio Unitario
                                 </th>
-                                <!-- opciones de acciones -->
                                 <th>
                                     Acciones
                                 </th>
-
                             </tr>
                         </thead>
                         <tbody class="table-tbody">
 
-
+                            @foreach ($estructuras as $estructura)
                             <tr>
-
+                                <td>{{ $estructura['id_precio_estructura'] }}</td>
+                                <td>{{ $estructura['estructura'] }}</td>
+                                <td>BARRA / 6mts.</td>
                                 <td>
-                                    <input class="form-check-input m-0 align-middle table-selectable-check" type="checkbox" aria-label="Select invoice" value="true">
+                                    <div class="input-group mb-2">
+                                        <span class="input-group-text"> Bs </span>
+                                        <input type="text" class="form-control" value="{{ $estructura['precio_unitario'] }}">
+                                    </div>
                                 </td>
-
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td> Bs</td>
                                 <td>
-                                    <select class="form-select" aria-label="Default select example">
-                                        <option value="1">Editar</option>
-                                        <option value="2">Eliminar</option>
-                                    </select>
+                                    <!-- boton para editar(actualizar) -->
+                                    <a href="#"
+                                        class="btn btn-cyan mt-2">
+                                        Actualizar
+                                    </a>
                                 </td>
-
                             </tr>
-
+                            @endforeach
 
                         </tbody>
                     </table>
