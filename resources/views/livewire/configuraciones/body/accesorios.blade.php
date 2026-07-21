@@ -15,14 +15,14 @@
                         <div class="ms-auto d-flex flex-wrap btn-list">
 
                             <!-- boton de añadir -->
-                            <a href="#" class="btn btn-success d-sm-inline-block" data-bs-toggle="modal"
+                            <!-- <a href="#" class="btn btn-success d-sm-inline-block" data-bs-toggle="modal"
                                 data-bs-target="#modal-report">
                                 <i class="ti ti-plus"></i>
                                 Nuevo Accesorio
                             </a>
                             <a href="#" class="btn btn-primary d-none d-sm-none btn-icon" data-bs-toggle="modal"
                                 data-bs-target="#modal-report" aria-label="Create new report">
-                            </a>
+                            </a> -->
                             <!-- end de boton de añadir -->
 
                             <!-- boton para editar(actualizar) -->
@@ -81,10 +81,10 @@
                                 </td>
                                 <td>
                                     <!-- boton para eliminar -->
-                                    <a href="#"
+                                    <!-- <a href="#"
                                         class="btn btn-danger mt-2">
                                         Eliminar
-                                    </a>
+                                    </a> -->
                                 </td>
                             </tr>
                             @endforeach
