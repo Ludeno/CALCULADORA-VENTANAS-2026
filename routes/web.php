@@ -6,7 +6,6 @@ use App\Http\Controllers\Api\VentanasController;
 use App\Http\Controllers\Pdf\CotizacionPdfClienteController;
 use App\Http\Controllers\Pdf\CotizacionPdfController;
 use App\Http\Controllers\Pdf\ICPerfilesYVidriosPdfController;
-use App\Http\Controllers\PrecotizacionController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 
@@ -34,12 +33,6 @@ Route::middleware([
 
     // Ruta para la cotizacion
     Route::resource('cotizacion', CotizacionController::class);
-
-    // // Ruta para las precotizaciones para los clientes
-    // Route::resource('precotizacion', PrecotizacionController::class);
-
-    // // Ruta para la cotizacion formal
-    // Route::resource('cotizacion', CotizacionController::class);
 
     // Ruta para las configuraciones
     Route::resource('configuracion', ConfiguracionController::class);

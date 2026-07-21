@@ -15,7 +15,7 @@
                         <div class="ms-auto d-flex flex-wrap btn-list">
 
                             <!-- boton de añadir -->
-                            <a href="#" class="btn btn-primary d-sm-inline-block" data-bs-toggle="modal"
+                            <a href="#" class="btn btn-success d-sm-inline-block" data-bs-toggle="modal"
                                 data-bs-target="#modal-report">
                                 <i class="ti ti-plus"></i>
                                 Nuevo Accesorio
@@ -25,7 +25,18 @@
                             </a>
                             <!-- end de boton de añadir -->
 
+                            <!-- boton para editar(actualizar) -->
+                            <button class="btn btn-primary mt-2" wire:click="actualizarAccesorios">
+                                Actualizar
+                            </button>
+
                         </div>
+                        @if($mensaje)
+                        <div class="alert alert-success alert-dismissible fade show mt-2" role="alert">
+                            <i class="ti ti-check"></i>
+                            {{ $mensaje }}
+                        </div>
+                        @endif
                     </div>
                     <!-- end nav card -->
 
@@ -57,7 +68,7 @@
                         </thead>
                         <tbody class="table-tbody">
 
-                            @foreach ($accesorios as $accesorio)
+                            @foreach ($accesorios as $index => $accesorio)
                             <tr>
                                 <td>{{ $accesorio['id_precio_accesorio'] }}</td>
                                 <td>{{ $accesorio['accesorio'] }}</td>
@@ -65,14 +76,14 @@
                                 <td>
                                     <div class="input-group mb-2">
                                         <span class="input-group-text"> Bs </span>
-                                        <input type="text" class="form-control" value="{{ $accesorio['precio_unitario'] }}">
+                                        <input type="text" class="form-control" wire:model="accesorios.{{ $index }}.precio_unitario">
                                     </div>
                                 </td>
                                 <td>
-                                    <!-- boton para editar(actualizar) -->
+                                    <!-- boton para eliminar -->
                                     <a href="#"
-                                        class="btn btn-primary mt-2">
-                                        Actualizar
+                                        class="btn btn-danger mt-2">
+                                        Eliminar
                                     </a>
                                 </td>
                             </tr>
