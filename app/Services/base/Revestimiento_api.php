@@ -14,4 +14,17 @@ class Revestimiento_api extends ApiService
             ->get($this->apiUrl() . '/precio_vidrios')
             ->json(['precio_vidrios']);
     }
+
+    // patch - actualizamos todas los revestimeintos - enviamos a la api
+    public function actualizarPreciosRevestimientos(array $revestimientos)
+    {
+        return $this->client()
+            ->patch(
+                $this->apiUrl() . "/update_precio_revestimientos",
+                [
+                    'revestimientos' => $revestimientos,
+                ]
+            )
+            ->json();
+    }
 }
