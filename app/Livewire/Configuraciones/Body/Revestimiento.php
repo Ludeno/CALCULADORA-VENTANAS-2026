@@ -26,6 +26,8 @@ class Revestimiento extends Component
     public $revestimientos = [];
     // mensaje 
     public string $mensaje = '';
+    // confirmacion de eliminacion
+    public ?int $id_eliminar_revestimiento = null;
 
 
 
@@ -54,6 +56,40 @@ class Revestimiento extends Component
                     $wire.set("mensaje", "");
                 }, 3000);
             ');
+        }
+    }
+
+
+    // confirmacion de eliminacion de revestimiento
+    public function confirmarEliminar(int $id_revestimiento)
+    {
+        $this->id_eliminar_revestimiento = $id_revestimiento;
+    }
+    // eliminamos un revestimiento despues de la confirmacion del modal
+    public function eliminarRevestimiento()
+    {
+        // enviamos a la api para eliminar
+        $respuesta = $this->revestimiento_api->eliminarRevestimiento($this->id_eliminar_revestimiento);
+
+        // recibimos el mensaje de exito desde la api
+        if ($respuesta['success']) {
+            $this->mensaje = $respuesta['message'];
+
+            // duracion del mensaje
+            $this->js('
+                setTimeout(() => {
+                    $wire.set("mensaje", "");
+                }, 3000);
+            ');
+
+            // recargamos datos
+            $this->revestimientos = $this->revestimiento_api->precioVidrios();
+
+            // limpiar
+            $this->id_eliminar_revestimiento = null;
+
+            // cerrar modal
+            $this->dispatch('cerrar-modal');
         }
     }
 

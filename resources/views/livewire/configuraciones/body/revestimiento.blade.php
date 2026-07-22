@@ -88,11 +88,14 @@
                                 </td>
 
                                 <td>
-                                    <!-- boton para editar(actualizar) -->
-                                    <a href="#"
+                                    <!-- boton para eliminar -->
+                                    <button
+                                        wire:click="confirmarEliminar({{ $revestimiento['id_precio_vidrio'] }})"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modalEliminar"
                                         class="btn btn-danger mt-2">
                                         Eliminar
-                                    </a>
+                                    </button>
                                 </td>
                             </tr>
                             @endforeach
@@ -106,5 +109,8 @@
         </div>
     </div>
     <!-- end de configuracion de vidrios (revestimiento) -->
+
+    <!-- para abrie l modal de eliminar -->
+    @include('livewire.configuraciones.modal.eliminar')
 
 </div>
