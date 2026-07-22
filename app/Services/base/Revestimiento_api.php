@@ -7,7 +7,7 @@ use App\Services\ApiService;
 
 class Revestimiento_api extends ApiService
 {
-    // get
+    // get - todos los precios de los revestimeintos(vidrios)
     public function precioVidrios()
     {
         return $this->client()
@@ -24,6 +24,16 @@ class Revestimiento_api extends ApiService
                 [
                     'revestimientos' => $revestimientos,
                 ]
+            )
+            ->json();
+    }
+
+    // delete - eliminamos un revestimiento - enviamos a la api
+    public function eliminarRevestimiento(int $id_eliminar_revestimiento)
+    {
+        return $this->client()
+            ->delete(
+                $this->apiUrl() . "/revestimiento/{$id_eliminar_revestimiento}"
             )
             ->json();
     }
