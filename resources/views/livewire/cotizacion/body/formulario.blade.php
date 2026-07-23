@@ -51,7 +51,7 @@
             <select class="form-select" wire:model="option_revestimiento">
                 <option value="0" selected>Seleccione un revestimiento</option>
                 @foreach($revestimientos as $revestimiento)
-                <option value="{{ $revestimiento['tipo_vidrio'] }}">
+                <option value="{{ $revestimiento['id_precio_vidrio'] }}">
                     {{ $revestimiento['tipo_vidrio'] }} - {{ $revestimiento['precio'] }} Bs
                 </option>
                 @endforeach

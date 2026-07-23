@@ -31,7 +31,7 @@ class Formulario extends Component
     public float $cantidad_hojas;
     public float $cantidad_ventanas;
     public float $option_linea;
-    public string $option_revestimiento;
+    public int $option_revestimiento;
     public $resultado = [];
 
 
@@ -55,7 +55,7 @@ class Formulario extends Component
                 'cantidad_hojas' => 'required|in:2,3,4',
                 'cantidad_ventanas' => 'required|numeric',
                 'option_linea' => 'required|numeric',
-                'option_revestimiento' => 'required|string',
+                'option_revestimiento' => 'required',
             ],
             [
                 'alto.required' => 'El alto es requerido.',
