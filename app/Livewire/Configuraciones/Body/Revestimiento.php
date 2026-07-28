@@ -28,6 +28,10 @@ class Revestimiento extends Component
     public string $mensaje = '';
     // confirmacion de eliminacion
     public ?int $id_eliminar_revestimiento = null;
+    // variables para crear un nuevo revestimiento
+    public string $tipo_vidrio;
+    public float $precio;
+    public float $dividir = 4.20;
 
 
 
@@ -90,6 +94,67 @@ class Revestimiento extends Component
 
             // cerrar modal
             $this->dispatch('cerrar-modal');
+        }
+    }
+
+
+
+    // modal para crear mas revestimientos
+    public function crearRevestimiento()
+    {
+        // validamos datos 
+        $this->validate(
+            [
+                'tipo_vidrio' => 'required|string',
+                'precio' => 'required|numeric',
+                'dividir' => 'required|numeric'
+            ],
+            [
+                'tipo_vidrio.required' => 'El Revestimiento es obligatorio.',
+                'tipo_vidrio.string' => 'El revestimiento solo puede contener letras.',
+                'precio.required' => 'El precio es obligatorio.',
+                'precio.numeric' => 'El precio debe ser un número.',
+                'dividir.required' => 'El campo Dividir precio es obligatorio.',
+                'dividir.numeric' => 'El campo Dividir precio debe ser un número.',
+            ]
+        );
+
+        try {
+            // armamos el json
+            $nuevo_revestimiento = [
+                'tipo_vidrio' => $this->tipo_vidrio,
+                'precio' => $this->precio,
+                'dividir_el_precio' => $this->dividir
+            ];
+
+            // enviamos los datos a la api
+            $respuesta = $this->revestimiento_api->crearRevestimiento($nuevo_revestimiento);
+
+            // mensaje de exito desde la api
+            if ($respuesta['success']) {
+                $this->mensaje = $respuesta['message'];
+
+                // duracion del mensaje
+                $this->js(
+                    'setTimeout(() => {
+                        $wire.set("mensaje", "");
+                    }, 3000);'
+                );
+
+                // cerrar modal
+                $this->dispatch('cerrar-modal');
+
+                // limpiar
+                $this->tipo_vidrio = '';
+                $this->precio = 0.00;
+                $this->dividir = 4.20;
+
+                // recargamos datos
+                $this->revestimientos = $this->revestimiento_api->precioVidrios();
+            }
+            //
+        } catch (\Exception $e) {
+            session()->flash('error', $e->getMessage());
         }
     }
 

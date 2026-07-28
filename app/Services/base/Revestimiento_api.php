@@ -37,4 +37,17 @@ class Revestimiento_api extends ApiService
             )
             ->json();
     }
+
+    // post - creamos un revestimiento - enviamos a la api
+    public function crearRevestimiento(array $nuevo_revestimiento)
+    {
+        return $this->client()
+            ->post(
+                $this->apiUrl() . '/crear_revestimiento',
+                [
+                    'nuevo_revestimiento' => $nuevo_revestimiento
+                ]
+            )
+            ->json();
+    }
 }

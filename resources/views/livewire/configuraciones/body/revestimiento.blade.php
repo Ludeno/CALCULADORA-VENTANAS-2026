@@ -15,17 +15,12 @@
                         <div class="ms-auto d-flex flex-wrap btn-list">
 
                             <!-- boton de añadir -->
-                            <a href="#" class="btn btn-success d-sm-inline-block" data-bs-toggle="modal"
-                                data-bs-target="#modal-report">
-                                <i class="ti ti-plus"></i>
+                            <button
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalCrearRevestimiento"
+                                class="btn btn-success mt-2">
                                 Nuevo Revestimiento
-                            </a>
-                            <!-- report  -->
-                            <a href="#" class="btn btn-primary d-none d-sm-none btn-icon" data-bs-toggle="modal"
-                                data-bs-target="#modal-report" aria-label="Create new report">
-                            </a>
-                            <!-- end report  -->
-
+                            </button>
                             <!-- end de boton de añadir -->
 
                             <!-- boton para editar(actualizar) -->
@@ -110,7 +105,9 @@
     </div>
     <!-- end de configuracion de vidrios (revestimiento) -->
 
-    <!-- para abrie l modal de eliminar -->
+    <!-- para abrir l modal de eliminar -->
     @include('livewire.configuraciones.modal.eliminar')
+    <!-- para abrir el modal de crear revestimiento -->
+    @include('livewire.configuraciones.modal.crear')
 
 </div>
