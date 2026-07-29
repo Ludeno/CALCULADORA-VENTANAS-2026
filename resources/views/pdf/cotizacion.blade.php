@@ -258,7 +258,7 @@
         }
 
         /* ---------- RESPONSIVE ---------- */
-        @media (max-width: 700px) {
+        /* @media (max-width: 700px) {
             .hoja {
                 padding: 16px;
             }
@@ -275,7 +275,7 @@
             .col-detalle {
                 min-width: 150px;
             }
-        }
+        } */
     </style>
 </head>
 

@@ -132,7 +132,7 @@
         }
 
         /* ===================== IMPRESION ===================== */
-        @media print {
+        /* @media print {
             body {
                 background: #ffffff;
                 padding: 0;
@@ -149,7 +149,7 @@
                 margin: 0;
                 background: none;
             }
-        }
+        } */
     </style>
 </head>
 
@@ -274,8 +274,6 @@
                 </td>
                 <td class="etiqueta">PROYECTO:</td>
                 <td class="valor">VENTANAS<br>CORREDIZAS</td>
-                <td class="etiqueta">VIDRIO:</td>
-                <td class="valor">BRONCE<br>REFLECTIVO</td>
                 <td class="etiqueta">ESPESOR:</td>
                 <td class="valor corta">4mm</td>
                 <td class="etiqueta">FECHA:</td>
@@ -290,6 +288,7 @@
                     <th colspan="2">MEDIDA DEL PROYECTO</th>
                     <th rowspan="2">CANTIDAD DE HOJAS</th>
                     <th rowspan="2">MEDIDA DE CORTE DE VIDRIOS</th>
+                    <th rowspan="2">VIDRIO</th>
                 </tr>
                 <tr>
                     <th>ALTO</th>
@@ -313,6 +312,9 @@
                         {{ $ventanas[$i]['computos_metricos_cm']['cuerpo_perfiles']['vidrio_medidas'] }} 
                         = 
                         {{ $ventanas[$i]['computos_metricos_cm']['cabecera']['cantidad'] }} PIEZAS
+                    </td>
+                    <td>
+                        {{ $ventanas[$i]['computos_metricos_cm']['cabecera']['tipo_de_vidrio'] }}
                     </td>
                 </tr>
                 </tbody>
