@@ -30,6 +30,13 @@
 
                             <hr>
 
+                            <!-- configuracion de mano de obra -->
+                            <livewire:configuraciones.body.manoobra />
+                            <!-- configuracion de porcentaje de incidencias -->
+                            <livewire:configuraciones.body.porcentajeincidencias />
+
+                            <hr>
+
                             <!-- descuentos l20 -->
                             <div class="row">
                                 <div class="col-xl-6">
