@@ -27,4 +27,17 @@ class Accesorios_api extends ApiService
             )
             ->json();
     }
+
+    // post - creamos un accesorio nuevo - enviamos a la api
+    public function crearAccesorio(array $nuevo_accesorio)
+    {
+        return $this->client()
+            ->post(
+                $this->apiUrl() . '/crear_accesorio',
+                [
+                    'nuevo_accesorio' => $nuevo_accesorio,
+                ]
+            )
+            ->json();
+    }
 }

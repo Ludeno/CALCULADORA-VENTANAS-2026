@@ -3,12 +3,50 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cotización Preliminar de Ventanas Corredizas</title>
+    <title>Cotización</title>
+
+    @php
+        /* =====================================================
+           AJUSTES RÁPIDOS DEL PDF
+           ===================================================== */
+        // true  = muestra Subtotal + IVA (13%) + Total, como en el modelo
+        // false = muestra solo el Total (el valor que ya calcula el sistema)
+        $mostrarIva = false;
+        $porcentajeIva = 13;
+
+        /* =====================================================
+           DATOS
+           ===================================================== */
+        $cliente = $datos['clientes'] ?? [];
+        $lista = $datos['ventanas'] ?? ($ventanas ?? []);
+
+        // Nombre sin los "- -" sobrantes del final
+        $nombreCliente = trim(
+            ($cliente['nombre'] ?? '') . ' ' .
+            ($cliente['apellido_paterno'] ?? '') . ' ' .
+            ($cliente['apellido_materno'] ?? '')
+        );
+        $nombreCliente = trim(preg_replace('/(\s+-)+\s*$/u', '', $nombreCliente)) ?: '-';
+
+        $numeroCotizacion = str_pad((string) ($datos['id_cotizacion'] ?? ''), 4, '0', STR_PAD_LEFT);
+
+        $fechaTexto = \Carbon\Carbon::parse($datos['created_at'] ?? now())
+            ->setTimezone('America/La_Paz')
+            ->locale('es')
+            ->isoFormat('DD [de] MMMM [de] YYYY');
+
+        $dinero = fn ($n) => number_format((float) $n, 2, '.', ',');
+
+        $subtotal = (float) ($datos['total_bs'] ?? 0);
+        $iva = $subtotal * $porcentajeIva / 100;
+        $totalFinal = $mostrarIva ? $subtotal + $iva : $subtotal;
+    @endphp
+
     <style>
-        /* =========================================================
-        COTIZACIÓN PRELIMINAR DE VENTANAS CORREDIZAS - ESTILOS
-        ========================================================= */
+        /* Página A4 sin márgenes laterales: el encabezado y el pie ocupan todo el ancho */
+        @page {
+            margin: 56mm 0 30mm 0;
+        }
 
         * {
             box-sizing: border-box;
@@ -16,451 +54,468 @@
 
         body {
             margin: 0;
-            padding: 0px;
-            background: white;
-            font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
-            color: #1a1a1a;
+            padding: 0 15mm;
+            font-family: 'DejaVu Sans', sans-serif;
+            font-size: 10.5px;
+            color: #0b2b5c;
         }
 
-        .hoja {
-            max-width: 960px;
-            margin: 0 auto;
-            background: #ffffff;
-            padding: 28px 32px 20px;
-            /* border: 1px solid #cfcfcf; */
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-        }
-
-        /* ---------- ENCABEZADO ---------- */
+        /* ---------- ENCABEZADO (se repite en cada página) ---------- */
         .encabezado {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 18px;
+            position: fixed;
+            top: -56mm;
+            left: 0;
+            right: 0;
+            height: 56mm;
         }
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 8px;
+        .franja-gris {
+            position: absolute;
+            top: 14mm;
+            left: 0;
+            right: 0;
+            height: 26mm;
+            background: #dfe3ea;
         }
 
-        .logo-icono {
-            width: 52px;
-            height: 52px;
-            flex-shrink: 0;
+        .bloque-logo {
+            position: absolute;
+            top: 0;
+            left: 15mm;
+            width: 45mm;
+            height: 42mm;
+            background: #0b2b5c;
+            color: #ffffff;
+            text-align: center;
         }
 
-        .logo-texto {
-            line-height: 1;
+        .logo-ventana {
+            margin: 6mm auto 0;
+            border-collapse: collapse;
         }
 
-        .logo-L {
-            font-size: 34px;
-            font-weight: 800;
-            color: #c0392b;
-            font-family: Georgia, 'Times New Roman', serif;
+        .logo-ventana td {
+            width: 7mm;
+            height: 6mm;
+            border: 1.4mm solid #ffffff;
+            padding: 0;
         }
 
         .logo-nombre {
-            font-size: 26px;
-            font-weight: 800;
-            color: #2d2d2d;
-            font-family: Georgia, 'Times New Roman', serif;
-            letter-spacing: 1px;
+            margin-top: 2.5mm;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: .3px;
         }
 
-        .logo-slogan {
-            font-size: 9px;
-            font-weight: 700;
-            color: #444;
-            letter-spacing: 0.5px;
-            margin-top: 2px;
+        .logo-sub {
+            margin-top: 1mm;
+            font-size: 7px;
+            font-weight: bold;
         }
 
-        .fecha {
-            font-size: 13px;
-            color: #1a1a1a;
-            margin-top: 6px;
-            white-space: nowrap;
-        }
-
-        /* ---------- DATOS DEL CLIENTE ---------- */
-        .datos-cliente {
-            margin: 10px 0 18px;
-        }
-
-        .campo {
-            display: flex;
-            gap: 6px;
-            font-size: 13px;
-            margin-bottom: 3px;
-        }
-
-        .etiqueta {
-            font-weight: 700;
-            min-width: 55px;
-        }
-
-        .valor {
-            color: #1a1a1a;
-        }
-
-        /* ---------- TITULO ---------- */
-        .titulo-cotizacion {
-            border: 1.5px solid #1a1a1a;
-            background: #ffffff;
-            text-align: center;
-            font-weight: 800;
-            font-size: 14px;
-            letter-spacing: 0.5px;
-            padding: 7px 10px;
-            margin-bottom: 16px;
-        }
-
-        /* ---------- LINEA DE VENTANA ---------- */
-        .linea-ventana {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 16px;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .linea-caja {
-            display: flex;
-            align-items: center;
-            border: 1.5px solid #1a1a1a;
-            padding: 5px 10px;
-            gap: 10px;
-        }
-
-        .linea-etiqueta {
-            font-weight: 700;
-            font-size: 13px;
-        }
-
-        .linea-valor {
-            font-size: 13px;
-            min-width: 24px;
-            text-align: center;
-            border-bottom: 1px solid #999;
-        }
-
-        /* ---------- TABLA ---------- */
-        .tabla-cotizacion {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 12px;
-            margin-bottom: 16px;
-        }
-
-        .tabla-cotizacion th,
-        .tabla-cotizacion td {
-            border: 1px solid #7f7f7f;
-            padding: 6px 5px;
-            text-align: center;
-            vertical-align: middle;
-        }
-
-        .tabla-cotizacion thead th {
-            background: #d63939;
-            color: #ffffff;
-            font-weight: 700;
-            font-size: 11.5px;
-            line-height: 1.2;
-        }
-
-        .col-item {
-            font-weight: 700;
-            font-size: 14px;
-        }
-
-        .col-detalle {
-            text-align: left;
-            vertical-align: top;
-            padding: 8px 10px;
-            min-width: 230px;
-        }
-
-        .detalle-titulo {
-            margin: 0 0 6px;
-            font-weight: 800;
-            text-decoration: underline;
-            font-size: 12.5px;
-        }
-
-        .detalle-lista {
-            margin: 0;
-            padding-left: 16px;
-        }
-
-        .detalle-lista li {
-            margin-bottom: 5px;
-            font-size: 11.5px;
-            line-height: 1.3;
-        }
-
-        /* Franjas alternadas tipo hoja de cálculo */
-        .tabla-cotizacion tbody tr:nth-child(even) td:not(.col-item):not(.col-detalle) {
-            background: #fff2cc;
-        }
-
-        .tabla-cotizacion tbody tr:nth-child(odd) td:not(.col-item):not(.col-detalle) {
-            background: #ffffff;
-        }
-
-        .celda-error {
-            color: #c00000;
-            font-weight: 700;
-            background: #ffe6e6 !important;
-        }
-
-        /* ---------- TOTALES ---------- */
-        .tabla-cotizacion tfoot td {
-            font-weight: 700;
-            background: #ffffff;
-        }
-
-        .total-etiqueta {
+        .titulo-doc {
+            position: absolute;
+            top: 19mm;
+            right: 15mm;
+            font-size: 31px;
+            font-weight: bold;
+            color: #0b1a33;
             text-align: right;
-            padding-right: 14px;
         }
 
-        /* ---------- TABLA DE CONTRATO ---------- */
-        .tabla-detalle {
+        .datos-doc {
+            position: absolute;
+            top: 43mm;
+            right: 15mm;
+            text-align: right;
+            font-size: 11px;
+            color: #0b1a33;
+            line-height: 1.55;
+        }
+
+        /* ---------- PIE (se repite en cada página) ---------- */
+        .pie {
+            position: fixed;
+            bottom: -30mm;
+            left: 0;
+            right: 0;
+            height: 30mm;
+        }
+
+        .pie-contacto {
+            position: absolute;
+            top: 0;
+            left: 15mm;
+            right: 15mm;
+            border-top: 1px solid #9aa3b2;
+            padding-top: 3mm;
+        }
+
+        .pie-contacto table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 12px;
-            margin-bottom: 16px;
-            text-align: justify;
+            font-size: 8.5px;
+            color: #0b2b5c;
         }
 
-        .tabla-detalle th,
-        .tabla-detalle td {
-            border: 1px solid #7f7f7f;
-            padding: 6px 5px;
-            text-align: justify;
+        .pie-contacto td {
+            padding: 0 3mm;
             vertical-align: middle;
         }
 
-        .tabla-detalle thead th {
-            background: #d63939;
-            color: #ffffff;
-            font-weight: 700;
+        .pie-contacto td + td {
+            border-left: 1px solid #9aa3b2;
+        }
+
+        .pie-barra {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 11mm;
+            background: #0b2b5c;
+        }
+
+        /* ---------- TÍTULOS DE SECCIÓN ---------- */
+        .seccion {
+            margin: 0 0 2mm;
+            font-size: 15px;
+            font-weight: bold;
+            color: #0b1a33;
+            text-transform: uppercase;
+        }
+
+        .subrayado {
+            width: 16mm;
+            height: 1.2mm;
+            background: #0b2b5c;
+            margin-bottom: 4mm;
+        }
+
+        /* ---------- CLIENTE ---------- */
+        .tabla-cliente {
+            border-collapse: collapse;
+            font-size: 12px;
+            color: #0b1a33;
+            margin-bottom: 7mm;
+        }
+
+        .tabla-cliente td {
+            padding: 1.2mm 0;
+        }
+
+        .tabla-cliente td.et {
+            font-weight: bold;
+            width: 27mm;
+        }
+
+        /* ---------- TABLA PRINCIPAL ---------- */
+        .tabla-principal {
+            width: 100%;
+            border-collapse: collapse;
             font-size: 11.5px;
-            line-height: 1.2;
+            color: #0b1a33;
+            margin-bottom: 7mm;
         }
 
-        /* Franjas alternadas tipo hoja de cálculo */
-        .tabla-detalle tbody tr:nth-child(even) td:not(.col-item):not(.col-detalle) {
-            background: #fff2cc;
+        .tabla-principal th,
+        .tabla-principal td {
+            border: 1px solid #b4bccb;
+            padding: 3mm 2mm;
+            text-align: center;
+            vertical-align: middle;
         }
 
-        .tabla-detalle tbody tr:nth-child(odd) td:not(.col-item):not(.col-detalle) {
-            background: #ffffff;
+        .tabla-principal thead th {
+            background: #0b2b5c;
+            color: #ffffff;
+            font-size: 11.5px;
+            text-transform: uppercase;
+            border-color: #0b2b5c;
         }
 
-        /* ---------- PIE DE PAGINA ---------- */
-        .pie-pagina {
-            border-top: 1px solid #bbb;
-            padding-top: 10px;
-            font-style: italic;
+        .tabla-principal thead th.sub {
+            background: #d2d8e3;
+            color: #0b2b5c;
+            font-size: 10.5px;
+            padding: 1.8mm 2mm;
+            border-color: #b4bccb;
+        }
+
+        .tabla-principal td.desc {
+            text-align: left;
+            padding-left: 4mm;
+        }
+
+        .tabla-principal td.dinero {
+            text-align: right;
+            padding-right: 4mm;
+        }
+
+        /* ---------- DETALLE TÉCNICO + TOTALES ---------- */
+        .bloque-doble {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 7mm;
+        }
+
+        .bloque-doble > tbody > tr > td {
+            vertical-align: top;
+        }
+
+        .lista-tecnica {
             font-size: 11px;
-            color: #333;
+            color: #0b1a33;
+            border-collapse: collapse;
         }
 
-        .pie-pagina p {
-            margin: 2px 0;
+        .lista-tecnica td {
+            padding: 1.2mm 0;
+            vertical-align: top;
         }
 
-        /* ---------- RESPONSIVE ---------- */
-        /* @media (max-width: 700px) {
-            .hoja {
-                padding: 16px;
-            }
+        .lista-tecnica td.ck {
+            width: 6mm;
+            color: #0b2b5c;
+            font-weight: bold;
+        }
 
-            .encabezado {
-                flex-direction: column;
-                gap: 10px;
-            }
+        .col-totales {
+            padding-left: 6mm;
+            border-left: 1px solid #b4bccb;
+        }
 
-            .tabla-cotizacion {
-                font-size: 10px;
-            }
+        .tabla-totales {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            color: #0b1a33;
+        }
 
-            .col-detalle {
-                min-width: 150px;
-            }
-        } */
+        .tabla-totales td {
+            padding: 2.2mm 2mm;
+        }
+
+        .tabla-totales td.der {
+            text-align: right;
+        }
+
+        .tabla-totales tr.fila-borde td {
+            border-bottom: 1px solid #b4bccb;
+        }
+
+        .caja-total {
+            background: #0b2b5c;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 15px;
+            padding: 3.5mm 4mm;
+            margin-top: 2mm;
+        }
+
+        .caja-total table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #ffffff;
+            font-size: 15px;
+        }
+
+        .caja-total td {
+            padding: 0;
+            border: 0;
+        }
+
+        /* ---------- CONDICIONES ---------- */
+        .tabla-condiciones {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10px;
+            color: #0b1a33;
+        }
+
+        .tabla-condiciones td {
+            vertical-align: top;
+            padding: 0 4mm;
+            width: 33.3%;
+        }
+
+        .tabla-condiciones td + td {
+            border-left: 1px solid #b4bccb;
+        }
+
+        .tabla-condiciones td:first-child {
+            padding-left: 0;
+        }
+
+        .tabla-condiciones .cond-titulo {
+            font-size: 12.5px;
+            font-weight: bold;
+            color: #0b2b5c;
+            margin-bottom: 1.5mm;
+        }
+
+        .tabla-condiciones p {
+            margin: 0 0 1mm;
+            line-height: 1.4;
+        }
+
+        .no-cortar {
+            page-break-inside: avoid;
+        }
     </style>
 </head>
 
 <body>
 
-    <div class="hoja">
+    <!-- ENCABEZADO -->
+    <div class="encabezado">
+        <div class="franja-gris"></div>
 
-        <!-- ENCABEZADO -->
-        <header class="encabezado">
-            <div class="logo">
-                <svg class="logo-icono" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="4" y="46" width="10" height="14" fill="#c0392b" />
-                    <rect x="6" y="10" width="4" height="40" fill="#c0392b" />
-                    <rect x="4" y="8" width="34" height="4" fill="#c0392b" />
-                    <rect x="34" y="8" width="4" height="10" fill="#c0392b" />
-                    <polygon points="34,16 58,24 58,28 34,22" fill="#e8b23a" />
-                    <rect x="54" y="24" width="4" height="20" fill="#2d2d2d" />
-                    <line x1="8" y1="12" x2="34" y2="30" stroke="#2d2d2d" stroke-width="1.5" />
-                </svg>
-                <div class="logo-texto">
-                    <span class="logo-L">L</span><span class="logo-nombre">UDEÑO</span>
-                    <div class="logo-slogan">ARTE DISEÑO EN ALUMINIO</div>
-                </div>
-            </div>
-            <div class="fecha">{{ $fecha }}</div>
-        </header>
+        <div class="bloque-logo">
+            {{-- Si tiene el logo en imagen, reemplace el contenido de este bloque por:
+                 <img src="{{ public_path('images/logo-ludeno.png') }}" style="width:38mm; margin-top:6mm;"> --}}
+            <table class="logo-ventana">
+                <tr><td></td><td></td></tr>
+                <tr><td></td><td></td></tr>
+            </table>
+            <div class="logo-nombre">Ludeño</div>
+            <div class="logo-sub">Ventanas de Aluminio</div>
+        </div>
 
-        <!-- DATOS DEL CLIENTE -->
-        <section class="datos-cliente">
-            <div class="campo"><span class="etiqueta">CI:</span>
-                <span class="valor">
-                    {{ $datos['clientes']['ci'] }}
-                </span>
-            </div>
-            <div class="campo"><span class="etiqueta">Cliente:</span>
-                <span class="valor">
-                    {{ $datos['clientes']['nombre'] }}
-                    {{ $datos['clientes']['apellido_paterno'] }}
-                    {{ $datos['clientes']['apellido_materno'] }}
-                </span>
-            </div>
-            <div class="campo"><span class="etiqueta">Cel.:</span>
-                <span class="valor">
-                    {{ $datos['clientes']['celular'] }}
-                </span>
-            </div>
-        </section>
+        <div class="titulo-doc">COTIZACIÓN</div>
 
-        <!-- TITULO -->
-        <div class="titulo-cotizacion">COTIZACIÓN PRELIMINAR DE VENTANAS CORREDIZAS</div>
+        <div class="datos-doc">
+            Cotización N.° <strong>{{ $numeroCotizacion }}</strong><br>
+            Fecha: <strong>{{ $fechaTexto }}</strong>
+        </div>
+    </div>
 
-        <!-- LINEA DE VENTANA -->
-        <!-- <div class="linea-ventana">
-            <div class="linea-caja">
-                <span class="linea-etiqueta">LÍNEA DE LA VENTANA:</span>
-                <span class="linea-valor">20</span>
-            </div>
-        </div> -->
-
-
-        <!-- TABLA -->
-        <table class="tabla-cotizacion">
-            <thead>
+    <!-- PIE -->
+    <div class="pie">
+        <div class="pie-contacto">
+            <table>
                 <tr>
-                    <th rowspan="2">ITEM</th>
-                    <th rowspan="2">DETALLE</th>
-                    <th rowspan="2">No.</th>
-                    <th colspan="2">Dimensiones</th>
-                    <th rowspan="2">Canidad.</th>
-                    <th rowspan="2">Subtotal<br>(Bs)</th>
+                    <td><strong>Dirección:</strong> El Alto, Zona Villa Exaltación 2da Sección</td>
+                    <td><strong>Cel.:</strong> 70147130 - 7054673F</td>
+                    <td><strong>Email:</strong> sistemaslud1@gmail.com</td>
                 </tr>
+            </table>
+        </div>
+        <div class="pie-barra"></div>
+    </div>
+
+    <!-- INFORMACIÓN DEL CLIENTE -->
+    <div class="no-cortar">
+        <div class="seccion">Información del cliente</div>
+        <div class="subrayado"></div>
+
+        <table class="tabla-cliente">
+            
+            <tr><td class="et">Cliente:</td><td>{{ $nombreCliente }}</td></tr>
+            <tr><td class="et">Celular:</td><td>{{ $cliente['celular'] ?? '' }}</td></tr>
+            @if(!empty($cliente['direccion']))
+                <tr><td class="et">Dirección:</td><td>{{ $cliente['direccion'] }}</td></tr>
+            @endif
+        </table>
+    </div>
+
+    <!-- TABLA DE VENTANAS -->
+    <table class="tabla-principal">
+        <thead>
+            <tr>
+                <th rowspan="2" style="width: 40%;">Descripción</th>
+                <th colspan="2">Dimensiones (m)</th>
+                <th rowspan="2">Cantidad</th>
+                <th rowspan="2">Subtotal (Bs)</th>
+            </tr>
+            <tr>
+                <th class="sub">Alto</th>
+                <th class="sub">Ancho</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach($lista as $v)
+                @php
+                    $informe = $v['informe_de_presupuesto'] ?? [];
+                    $dim = $informe['dimension_de_la_ventana'] ?? [];
+                @endphp
                 <tr>
-                    <th>Alto (m)</th>
-                    <th>Ancho (m)</th>
+                    <td class="desc">Ventana Corrediza</td>
+                    <td>{{ $dinero($dim['alto'] ?? 0) }}</td>
+                    <td>{{ $dinero($dim['ancho'] ?? 0) }}</td>
+                    <td>{{ $informe['cantidad'] ?? '' }}</td>
+                    <td class="dinero">{{ $dinero($informe['precio_unitario_bs'] ?? 0) }}</td>
                 </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td rowspan="{{ max(12, count($datos['ventanas'])) }}" class="col-item">1</td>
+            @endforeach
+        </tbody>
+    </table>
 
-                    <td rowspan="{{ max(12, count($datos['ventanas'])) }}" class="col-detalle">
-                        <p class="detalle-titulo">VENTANA CORREDIZA</p>
-                        <ul class="detalle-lista">
-                            <li>Perfil de aluminio con 1.2 de espesor.</li>
-                            <li>Color del perfil promo o champagne.</li>
-                            <li>Vidrio de 4mm. Color a elección. Incoloros o reflectivos.</li>
-                            <li>Sellado con silicona estructural SI.</li>
-                            <li>Quincallería de primera calidad.</li>
-                        </ul>
-                    </td>
+    <!-- DETALLE TÉCNICO Y TOTALES -->
+    <table class="bloque-doble no-cortar">
+        <tr>
+            <td style="width: 56%;">
+                <div class="seccion">Detalle técnico</div>
+                <div class="subrayado"></div>
 
-                    <!-- primara ventana -->
-                    <td>1</td>
-                    <td>{{ $ventanas[0]['informe_de_presupuesto']['dimension_de_la_ventana']['alto'] }}</td>
-                    <td>{{ $ventanas[0]['informe_de_presupuesto']['dimension_de_la_ventana']['ancho'] }}</td>
-                    <td>{{ $ventanas[0]['informe_de_presupuesto']['cantidad'] }}</td>
-                    <td>{{ number_format($datos['ventanas'][0]['informe_de_presupuesto']['precio_unitario_bs'], 2, ',', '.') }}</td>
-                </tr>
+                <table class="lista-tecnica">
+                    <tr><td class="ck">&#10004;</td><td>Perfil de aluminio con 1.2 de espesor.</td></tr>
+                    <tr><td class="ck">&#10004;</td><td>Color del perfil promo o champagne.</td></tr>
+                    <tr><td class="ck">&#10004;</td><td>Vidrio de 4 mm. Color a elección.</td></tr>
+                    <tr><td class="ck">&#10004;</td><td>Sellado con silicona estructural SI.</td></tr>
+                    <tr><td class="ck">&#10004;</td><td>Quincallería de primera calidad.</td></tr>
+                </table>
+            </td>
 
-                <!-- resto de ventanas  -->
-                @for($i = 1; $i < count($ventanas); $i++)
-                    <tr>
-                    <td>{{ $i + 1 }}</td>
-                    <td>{{ $ventanas[0]['informe_de_presupuesto']['dimension_de_la_ventana']['alto'] }}</td>
-                    <td>{{ $ventanas[0]['informe_de_presupuesto']['dimension_de_la_ventana']['ancho'] }}</td>
-                    <td>{{ $ventanas[0]['informe_de_presupuesto']['cantidad'] }}</td>
-                    <td>{{ number_format($datos['ventanas'][0]['informe_de_presupuesto']['precio_unitario_bs'], 2, ',', '.') }}</td>
-                    </tr>
-                    @endfor
-
-                    <!-- completar hasta 12 filas -->
-                    @for($i = count($ventanas); $i < 12; $i++)
-                        <tr>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
+            <td class="col-totales">
+                <table class="tabla-totales">
+                    @if($mostrarIva)
+                        <tr class="fila-borde">
+                            <td><strong>Subtotal:</strong></td>
+                            <td class="der">Bs {{ $dinero($subtotal) }}</td>
                         </tr>
-                        @endfor
+                        <tr>
+                            <td><strong>IVA ({{ $porcentajeIva }}%):</strong></td>
+                            <td class="der">Bs {{ $dinero($iva) }}</td>
+                        </tr>
+                    @endif
+                </table>
 
-            </tbody>
-            <tfoot>
-                <tr>
-                    <td colspan="6" class="total-etiqueta">Costo Total en Bolivianos</td>
-                    <td class="celda-error">{{ number_format($datos['total_bs'], 2, ',', '.') }}</td>
-                </tr>
-                <!-- <tr>
-                    <td colspan="9" class="total-etiqueta">Costo Total en Dólares</td>
-                    <td class="celda-error">######</td>
-                </tr> -->
-            </tfoot>
+                <div class="caja-total">
+                    <table>
+                        <tr>
+                            <td>TOTAL:</td>
+                            <td style="text-align:right;">Bs {{ $dinero($totalFinal) }}</td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <!-- CONDICIONES DEL CONTRATO -->
+    <div class="no-cortar">
+        <div class="seccion">Condiciones del contrato</div>
+        <div class="subrayado"></div>
+
+        <table class="tabla-condiciones">
+            <tr>
+                <td>
+                    <div class="cond-titulo">Garantía</div>
+                    <p>2 años por los servicios.</p>
+                </td>
+                <td>
+                    <div class="cond-titulo">Forma de Pago</div>
+                    <p>50% a la firma del contrato.</p>
+                    <p>25% al colocado de estructuras.</p>
+                    <p>25% a la culminación de la obra.</p>
+                </td>
+                <td>
+                    <div class="cond-titulo">Tiempo de Entrega</div>
+                    <p>... días hábiles después de la firma del contrato (obra vendida).</p>
+                </td>
+            </tr>
         </table>
-
-
-        <!-- TABLA DE DETALLE DE CONTRATO -->
-        <table class="tabla-detalle">
-            <thead>
-                <tr>
-                    <th style="color: #d63939;" rowspan="2">DETALLE DE CONTRATO</th>
-                    <th>DETALLE DE CONTRATO</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>
-                        <strong>GARANTIA. -</strong>La garantía por los servicios consta de 2 años en ventanas u otros. El trabajo es garantizado porque se cuenta con mano de obra calificada y verificada, garantizando el avance de la misma.<br>
-                        <br>
-                        <strong>FORMA DE PAGO. -</strong>La cancelación se realizará bajo el siguiente detalle.<br>
-                        <strong>·        1°FASE.</strong> El 50 % a la firma del contrato.<br>
-                        <strong>·        2°FASE.</strong> El 25 % al colocado de estructuras.<br>
-                        <strong>·        3°FASE.</strong> El 25 % a la culminación de la obra.<br>
-                        <strong>TIEMPO DE ENTREGA. -</strong> la obra se entregará en ... días hábiles después de la firma del contrato. (obra vendida)
-                    </td>
-                </tr>
-            </tbody>
-
-        </table>
-
-
-        <!-- PIE DE PAGINA -->
-        <footer class="pie-pagina">
-            <p>Dirección: El Alto, Zona Villa Exaltación 2da Sección</p>
-            <p>Cel. 70147130_70546730</p>
-            <p>Email sistemaslud1@gmail.com</p>
-        </footer>
-
     </div>
 
 </body>

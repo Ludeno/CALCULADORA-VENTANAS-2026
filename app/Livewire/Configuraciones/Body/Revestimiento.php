@@ -4,11 +4,8 @@ namespace App\Livewire\Configuraciones\Body;
 
 use Livewire\Component;
 
-
-// api - base - Resvestimiento_api
+// API externa de revestimientos
 use App\Services\base\Revestimiento_api;
-
-
 
 class Revestimiento extends Component
 {
@@ -20,41 +17,46 @@ class Revestimiento extends Component
         $this->revestimiento_api = $revestimiento_api;
     }
 
-
-
-    // variables
+    // VARIABLES ====================================================
     public $revestimientos = [];
-    // mensaje 
+
+    // Mensaje
     public string $mensaje = '';
-    // confirmacion de eliminacion
+
+    // Confirmación de eliminación
     public ?int $id_eliminar_revestimiento = null;
-    // variables para crear un nuevo revestimiento
-    public string $tipo_vidrio;
-    public float $precio;
+
+    // Variables para crear revestimientos
+    public string $tipo_vidrio = '';
+    public float $precio = 0.00;
     public float $dividir = 4.20;
 
-
-
-    // constructor del componente o precargador de datos
+    // CARGAR DATOS =================================================
     public function mount(Revestimiento_api $revestimiento_api)
     {
-        // cargamos los datos de vidrio
-        $this->revestimientos = $revestimiento_api->precioVidrios();
+        // Obtener datos desde la API externa original
+        $datos = $revestimiento_api->precioVidrios();
+
+        // Evitar que la variable reciba null
+        $this->revestimientos = is_array($datos) ? $datos : [];
     }
 
-
-
-    // actualizamos los precios de estructuras(perfilerias)
+    // ACTUALIZAR PRECIOS ===========================================
     public function actualizarRevestimiento()
     {
-        // enviamos los datos a la api
-        $respuesta = $this->revestimiento_api->actualizarPreciosRevestimientos($this->revestimientos);
+        // Enviar datos a la API externa
+        $respuesta = $this->revestimiento_api
+            ->actualizarPreciosRevestimientos($this->revestimientos);
 
-        // mensaje de exito desde la api
-        if ($respuesta['success']) {
-            $this->mensaje = $respuesta['message'];
+        // Comprobar respuesta
+        if (
+            is_array($respuesta) &&
+            ($respuesta['success'] ?? false)
+        ) {
+            $this->mensaje = $respuesta['message']
+                ?? 'Precios actualizados correctamente.';
 
-            // duracion del mensaje
+            // Limpiar mensaje después de 3 segundos
             $this->js('
                 setTimeout(() => {
                     $wire.set("mensaje", "");
@@ -63,104 +65,123 @@ class Revestimiento extends Component
         }
     }
 
-
-    // confirmacion de eliminacion de revestimiento
+    // CONFIRMAR ELIMINACIÓN ========================================
     public function confirmarEliminar(int $id_revestimiento)
     {
         $this->id_eliminar_revestimiento = $id_revestimiento;
     }
-    // eliminamos un revestimiento despues de la confirmacion del modal
+
+    // ELIMINAR REVESTIMIENTO =======================================
     public function eliminarRevestimiento()
     {
-        // enviamos a la api para eliminar
-        $respuesta = $this->revestimiento_api->eliminarRevestimiento($this->id_eliminar_revestimiento);
+        // Evitar eliminar sin un identificador seleccionado
+        if ($this->id_eliminar_revestimiento === null) {
+            return;
+        }
 
-        // recibimos el mensaje de exito desde la api
-        if ($respuesta['success']) {
-            $this->mensaje = $respuesta['message'];
+        // Enviar solicitud a la API externa original
+        $respuesta = $this->revestimiento_api
+            ->eliminarRevestimiento($this->id_eliminar_revestimiento);
 
-            // duracion del mensaje
+        // Comprobar respuesta
+        if (
+            is_array($respuesta) &&
+            ($respuesta['success'] ?? false)
+        ) {
+            $this->mensaje = $respuesta['message']
+                ?? 'Revestimiento eliminado correctamente.';
+
+            // Limpiar mensaje después de 3 segundos
             $this->js('
                 setTimeout(() => {
                     $wire.set("mensaje", "");
                 }, 3000);
             ');
 
-            // recargamos datos
-            $this->revestimientos = $this->revestimiento_api->precioVidrios();
+            // Recargar datos desde la API
+            $datos = $this->revestimiento_api->precioVidrios();
 
-            // limpiar
+            $this->revestimientos = is_array($datos)
+                ? $datos
+                : [];
+
+            // Limpiar identificador
             $this->id_eliminar_revestimiento = null;
 
-            // cerrar modal
+            // Cerrar modal
             $this->dispatch('cerrar-modal');
         }
     }
 
-
-
-    // modal para crear mas revestimientos
+    // CREAR REVESTIMIENTO ==========================================
     public function crearRevestimiento()
     {
-        // validamos datos 
+        // Validación de datos
         $this->validate(
             [
                 'tipo_vidrio' => 'required|string',
                 'precio' => 'required|numeric',
-                'dividir' => 'required|numeric'
+                'dividir' => 'required|numeric',
             ],
             [
-                'tipo_vidrio.required' => 'El Revestimiento es obligatorio.',
-                'tipo_vidrio.string' => 'El revestimiento solo puede contener letras.',
+                'tipo_vidrio.required' => 'El revestimiento es obligatorio.',
+                'tipo_vidrio.string' => 'El revestimiento debe ser un texto válido.',
                 'precio.required' => 'El precio es obligatorio.',
-                'precio.numeric' => 'El precio debe ser un número.',
+                'precio.numeric' => 'El precio debe ser un número.',
                 'dividir.required' => 'El campo Dividir precio es obligatorio.',
-                'dividir.numeric' => 'El campo Dividir precio debe ser un número.',
+                'dividir.numeric' => 'El campo Dividir precio debe ser un número.',
             ]
         );
 
         try {
-            // armamos el json
+            // Preparar datos para la API
             $nuevo_revestimiento = [
                 'tipo_vidrio' => $this->tipo_vidrio,
                 'precio' => $this->precio,
-                'dividir_el_precio' => $this->dividir
+                'dividir_el_precio' => $this->dividir,
             ];
 
-            // enviamos los datos a la api
-            $respuesta = $this->revestimiento_api->crearRevestimiento($nuevo_revestimiento);
+            // Enviar datos a la API externa original
+            $respuesta = $this->revestimiento_api
+                ->crearRevestimiento($nuevo_revestimiento);
 
-            // mensaje de exito desde la api
-            if ($respuesta['success']) {
-                $this->mensaje = $respuesta['message'];
+            // Comprobar respuesta
+            if (
+                is_array($respuesta) &&
+                ($respuesta['success'] ?? false)
+            ) {
+                $this->mensaje = $respuesta['message']
+                    ?? 'Revestimiento creado correctamente.';
 
-                // duracion del mensaje
-                $this->js(
-                    'setTimeout(() => {
+                // Limpiar mensaje después de 3 segundos
+                $this->js('
+                    setTimeout(() => {
                         $wire.set("mensaje", "");
-                    }, 3000);'
-                );
+                    }, 3000);
+                ');
 
-                // cerrar modal
+                // Cerrar modal
                 $this->dispatch('cerrar-modal');
 
-                // limpiar
+                // Limpiar formulario
                 $this->tipo_vidrio = '';
                 $this->precio = 0.00;
                 $this->dividir = 4.20;
 
-                // recargamos datos
-                $this->revestimientos = $this->revestimiento_api->precioVidrios();
+                // Recargar datos desde la API
+                $datos = $this->revestimiento_api->precioVidrios();
+
+                $this->revestimientos = is_array($datos)
+                    ? $datos
+                    : [];
             }
-            //
+
         } catch (\Exception $e) {
             session()->flash('error', $e->getMessage());
         }
     }
 
-
-
-    // renderizador de la vista
+    // RENDERIZAR VISTA =============================================
     public function render()
     {
         return view('livewire.configuraciones.body.revestimiento');

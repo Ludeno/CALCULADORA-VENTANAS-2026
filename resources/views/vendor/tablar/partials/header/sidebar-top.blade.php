@@ -1,3 +1,4 @@
+
 <header class="navbar navbar-expand-md d-none d-lg-flex d-print-none">
     <div class="container-xl">
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu"
@@ -12,9 +13,6 @@
             @include('tablar::partials.header.top-right')
         </div>
         <div class="collapse navbar-collapse" id="navbar-menu">
-            <div>
-                @include('tablar::partials.common.search-form')
-            </div>
         </div>
     </div>
 </header>

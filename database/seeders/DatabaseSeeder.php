@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
         User::factory()->create([
             'name' => 'developer',
             'email' => 'dev@ludeno.com',
-            'password' => bcrypt('79123133dev'),
+            'password' => bcrypt('79123133dev')
         ]);
     }
 }

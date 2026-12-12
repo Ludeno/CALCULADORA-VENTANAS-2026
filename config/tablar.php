@@ -16,7 +16,6 @@ return [
     'bottom_title' => 'Tablar',
     'current_version' => 'v11.11',
 
-
     /*
     |--------------------------------------------------------------------------
     | Admin Panel Logo
@@ -33,10 +32,6 @@ return [
     |--------------------------------------------------------------------------
     | Authentication Logo
     |--------------------------------------------------------------------------
-    |
-    | Here you can set up an alternative logo to use on your login and register
-    | screens. When disabled, the admin panel logo will be used instead.
-    |
     */
 
     'auth_logo' => [
@@ -51,9 +46,10 @@ return [
     ],
 
     /*
-     *
-     * Default path is 'resources/views/vendor/tablar' as null. Set your custom path here If you need.
-     */
+    |--------------------------------------------------------------------------
+    | Views Path
+    |--------------------------------------------------------------------------
+    */
 
     'views_path' => null,
 
@@ -61,28 +57,22 @@ return [
     |--------------------------------------------------------------------------
     | Layout
     |--------------------------------------------------------------------------
-    | Here we change the layout of your admin panel.
-    |
-    | For detailed instructions you can look at the layout section here:
-    |
+    | Se mantiene el diseño original con el menú lateral izquierdo.
     */
 
     'layout' => 'combo',
-    //boxed, combo, condensed, fluid, fluid-vertical, horizontal, navbar-overlap, navbar-sticky, rtl, vertical, vertical-right, vertical-transparent
+    //boxed, combo, condensed, fluid, fluid-vertical, horizontal,
+    //navbar-overlap, navbar-sticky, rtl, vertical,
+    //vertical-right, vertical-transparent
 
-    'layout_light_sidebar' => false,
+    'layout_light_sidebar' => true,
     'layout_light_topbar' => false,
     'layout_enable_top_header' => false,
 
     /*
     |--------------------------------------------------------------------------
-    | Sticky Navbar for Top Nav
+    | Sticky Navbar
     |--------------------------------------------------------------------------
-    |
-    | Here you can enable/disable the sticky functionality of Top Navigation Bar.
-    |
-    | For detailed instructions, you can look at the Top Navigation Bar classes here:
-    |
     */
 
     'sticky_top_nav_bar' => false,
@@ -91,11 +81,6 @@ return [
     |--------------------------------------------------------------------------
     | Admin Panel Classes
     |--------------------------------------------------------------------------
-    |
-    | Here you can change the look and behavior of the admin panel.
-    |
-    | For detailed instructions, you can look at the admin panel classes here:
-    |
     */
 
     'classes_body' => '',
@@ -104,11 +89,6 @@ return [
     |--------------------------------------------------------------------------
     | URLs
     |--------------------------------------------------------------------------
-    |
-    | Here we can modify the url settings of the admin panel.
-    |
-    | For detailed instructions, you can look at the urls section here:
-    |
     */
 
     'use_route_url' => true,
@@ -125,56 +105,96 @@ return [
     |--------------------------------------------------------------------------
     | Display Alert
     |--------------------------------------------------------------------------
-    |
-    | Display Alert Visibility.
-    |
     */
+
     'display_alert' => false,
 
     /*
     |--------------------------------------------------------------------------
     | Menu Items
     |--------------------------------------------------------------------------
-    |
-    | Here we can modify the sidebar/top navigation of the admin panel.
-    |
-    | For detailed instructions you can look here:
-    |
+    | Menú principal de la Calculadora de Ventanas.
+    | Se conservan las rutas existentes.
     */
 
     'menu' => [
-        // Navbar items:
+
+        // INICIO
         [
-            'text' => 'Calculadora',
+            'text' => 'Inicio',
+            'icon' => 'ti ti-home',
+            'url' => 'inicio',
+        ],
+
+        // COTIZACIONES
+        [
+            'text' => 'Cotizaciones',
             'icon' => 'ti ti-calculator',
-            'url' => 'cotizacion',
-        ],
-
-        [
-            'text' => 'Configuraciones',
-            'url' => 'configuracion',
-            'icon' => 'ti ti-settings-search',
-        ],
-
-        [
-            'text' => 'Ventanas',
-            'url' => 'ventanas',
-            'icon' => 'ti ti-brand-windows',
-        ],
-
-        [
-            'text' => 'etc',
-            'url' => '#',
-            'icon' => 'ti ti-help',
-            'active' => ['support1'],
             'submenu' => [
                 [
-                    'text' => 'otros ajustes',
-                    'url' => 'support1',
-                    'icon' => 'ti ti-article',
-                ]
+                    'text' => 'Cotización preliminar',
+                    'url' => 'cotizacion',
+                    'icon' => 'ti ti-file-text',
+                ],
+                [
+                    'text' => 'Cotizaciones aprobadas',
+                    'url' => 'ventanas',
+                    'icon' => 'ti ti-file-invoice',
+                ],
             ],
-        ]
+        ],
+
+        // INFORMES
+        // INFORMES
+        [
+              'text' => 'Informes',
+               'icon' => 'ti ti-report-analytics',
+                'url' => 'informes',
+        ],
+
+        // SEGUIMIENTO DE CLIENTES
+        [
+            'text' => 'Seguimiento',
+            'icon' => 'ti ti-address-book',
+            'url' => 'seguimiento',
+        ],
+
+        // PRECIOS
+        [
+            'text' => 'Precios',
+            'icon' => 'ti ti-currency-dollar',
+            'url' => 'configuracion',
+        ],
+
+        // SOLICITUD    
+        // SOLICITUD
+        [
+            'text' => 'Solicitud',
+            'icon' => 'ti ti-clipboard-list',
+            'url' => 'solicitudes',
+        ],
+
+        // IMPRIMIR
+       [
+            'text' => 'Imprimir',
+            'route' => 'imprimir',
+            'icon' => 'ti ti-printer',
+        ],
+
+        // PERSONALIZACIÓN: ruta pendiente de implementar.
+        // PERSONALIZACIÓN DEL SISTEMA
+        [
+            'text' => 'Personalización del sistema',
+            'icon' => 'ti ti-settings',
+            'url' => 'personalizacion-sistema',
+        ],
+
+        // SALIR
+        [
+            'text' => 'Salir',
+            'icon' => 'ti ti-logout',
+            'url' => '#',
+        ],
 
     ],
 
@@ -182,11 +202,7 @@ return [
     |--------------------------------------------------------------------------
     | Menu Filters
     |--------------------------------------------------------------------------
-    |
-    | Here we can modify the menu filters of the admin panel.
-    |
-    | For detailed instructions you can look the menu filters section here:
-    |
+    | Se mantienen los filtros originales de Tablar.
     */
 
     'filters' => [
@@ -203,12 +219,6 @@ return [
     |--------------------------------------------------------------------------
     | Vite
     |--------------------------------------------------------------------------
-    |
-    | Here we can enable the Vite support.
-    |
-    | For detailed instructions you can look the Vite here:
-    | https://laravel-vite.dev
-    |
     */
 
     'vite' => true,
@@ -217,12 +227,6 @@ return [
     |--------------------------------------------------------------------------
     | Livewire
     |--------------------------------------------------------------------------
-    |
-    | Here we can enable the Livewire support.
-    |
-    | For detailed instructions you can look the livewire here:
-    | https://livewire.laravel.com
-    |
     */
 
     'livewire' => false,

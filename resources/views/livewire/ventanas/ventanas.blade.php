@@ -1,22 +1,23 @@
-<div>
+<div class="container-fluid px-3 px-lg-4 py-3">
 
-    <div class="container-xl">
-        <div class="row g-4">
-            <div class="col-xl-3">
+    <style>
+        .vt-caja { border: 1px solid #8ac9ed; border-radius: 12px; background: #fff; overflow: hidden; }
+    </style>
 
-                <!-- buscador -->
-                <div class="position-sticky" style="top: 20px;">
-                    <livewire:ventanas.body.formulariobusqueda />
-                </div>
+    <div class="row g-3">
 
-            </div>
-            <div class="col-xl-9">
-
-                <!-- Ventanas -->
-                <livewire:ventanas.body.listaventanas />
-
+        <!-- BUSCADOR -->
+        <div class="col-12">
+            <div class="vt-caja shadow-sm">
+                <livewire:ventanas.body.formulariobusqueda />
             </div>
         </div>
+
+        <!-- LISTADO DE COTIZACIONES (trae su propio encabezado azul) -->
+        <div class="col-12">
+            <livewire:ventanas.body.listaventanas />
+        </div>
+
     </div>
 
 </div>

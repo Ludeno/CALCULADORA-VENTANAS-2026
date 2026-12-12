@@ -1,102 +1,177 @@
+
 <div>
-
-    <!-- configuracion de perfileria -->
+    <!-- MÓDULO DE PRECIOS: PERFILERÍA -->
     <div class="card">
-        <div class="card-table">
-            <div class="card-header">
-                <div class="row w-full">
-                    <div class="col">
-                        <h3 class="card-title mb-0">Perfileria</h3>
-                        <p class="text-secondary m-0">Materia Prima</p>
+
+        <!-- ENCABEZADO -->
+        <div class="card-header">
+            <div class="row align-items-center g-3 w-100">
+
+                <div class="col-12 col-md">
+                    <h3 class="card-title mb-1">
+                        <i class="ti ti-ruler-measure me-2"></i>
+                        Perfilería
+                    </h3>
+
+                    <div class="text-secondary small">
+                        Administración de precios de materia prima
                     </div>
-
-                    <!-- nav card -->
-                    <div class="col-md-auto col-sm-12">
-                        <div class="ms-auto d-flex flex-wrap btn-list">
-
-                            <!-- boton de añadir -->
-                            <!-- <a href="#" class="btn btn-success d-none d-sm-inline-block" data-bs-toggle="modal"
-                                data-bs-target="#modal-report">
-                                <i class="ti ti-plus"></i>
-                                Nueva Perfileria
-                            </a>
-                            <a href="#" class="btn btn-primary d-sm-none btn-icon" data-bs-toggle="modal"
-                                data-bs-target="#modal-report" aria-label="Create new report">
-                            </a> -->
-                            <!-- end de boton de añadir -->
-
-                            <!-- boton para editar(actualizar) -->
-                            <button class="btn btn-primary mt-2" wire:click="actualizarPerfileria">
-                                Actualizar
-                            </button>
-
-                        </div>
-                        @if($mensaje)
-                        <div class="alert alert-success alert-dismissible fade show mt-2" role="alert">
-                            <i class="ti ti-check"></i>
-                            {{ $mensaje }}
-                        </div>
-                        @endif
-                    </div>
-                    <!-- end nav card -->
-
                 </div>
-            </div>
-            <div id="advanced-table">
 
-                <!-- body card -->
-                <div class="table-responsive">
-                    <table class="table table-vcenter table-selectable">
-                        <thead>
-                            <tr>
-                                <th>
-                                    N°
-                                </th>
-                                <th>
-                                    Perfileria
-                                </th>
-                                <th>
-                                    Unidad/Medida
-                                </th>
-                                <th>
-                                    Precio Unitario
-                                </th>
-                                <th>
-                                    Acciones
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody class="table-tbody">
+                <div class="col-12 col-md-auto">
+                    <button
+                        type="button"
+                        class="btn btn-primary w-100"
+                        wire:click="actualizarPerfileria"
+                        wire:loading.attr="disabled"
+                        wire:target="actualizarPerfileria"
+                    >
+                        <span wire:loading.remove
+                              wire:target="actualizarPerfileria">
+                            <i class="ti ti-device-floppy me-1"></i>
+                            Actualizar precios
+                        </span>
 
-                            @foreach ($estructuras as $index => $estructura)
-                            <tr>
-                                <td>{{ $estructura['id_precio_estructura'] }}</td>
-                                <td>{{ $estructura['estructura'] }}</td>
-                                <td>BARRA / 6mts.</td>
-                                <td>
-                                    <div class="input-group mb-2">
-                                        <span class="input-group-text"> Bs </span>
-                                        <input type="text" class="form-control" wire:model="estructuras.{{ $index }}.precio_unitario">
-                                    </div>
-                                </td>
-                                <td>
-                                    <!-- boton para eliminar -->
-                                    <!-- <a href="#"
-                                        class="btn btn-danger mt-2">
-                                        Eliminar
-                                    </a> -->
-                                </td>
-                            </tr>
-                            @endforeach
-
-                        </tbody>
-                    </table>
+                        <span wire:loading
+                              wire:target="actualizarPerfileria">
+                            Guardando...
+                        </span>
+                    </button>
                 </div>
-                <!-- end body card -->
 
             </div>
         </div>
-    </div>
-    <!-- end de perfileria -->
 
+        <!-- MENSAJE DE CONFIRMACIÓN -->
+        @if($mensaje)
+            <div class="card-body pb-0">
+                <div class="alert alert-success mb-0" role="alert">
+                    <div class="d-flex align-items-center">
+                        <i class="ti ti-circle-check me-2"></i>
+                        <div>{{ $mensaje }}</div>
+                    </div>
+                </div>
+            </div>
+        @endif
+
+        <!-- TABLA DE PRECIOS -->
+        <div class="table-responsive">
+            <table class="table table-vcenter card-table">
+
+                <thead>
+                    <tr>
+                        <th class="text-center" style="width: 80px;">
+                            N°
+                        </th>
+
+                        <th>
+                            Perfilería
+                        </th>
+
+                        <th>
+                            Unidad / Medida
+                        </th>
+
+                        <th style="min-width: 180px;">
+                            Precio unitario
+                        </th>
+
+                        <th class="text-center">
+                            Estado
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @forelse($estructuras as $index => $estructura)
+                        <tr wire:key="perfileria-{{ $estructura['id_precio_estructura'] }}">
+
+                            <!-- ID -->
+                            <td class="text-center text-secondary">
+                                {{ $estructura['id_precio_estructura'] }}
+                            </td>
+
+                            <!-- NOMBRE -->
+                            <td>
+                                <div class="fw-semibold">
+                                    {{ $estructura['estructura'] }}
+                                </div>
+                            </td>
+
+                            <!-- UNIDAD -->
+                            <td>
+                                <span class="badge bg-blue-lt">
+                                    BARRA / 6 mts.
+                                </span>
+                            </td>
+
+                            <!-- PRECIO EDITABLE -->
+                            <td>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        Bs
+                                    </span>
+
+                                    <input
+                                        type="number"
+                                        step="0.01"
+                                        min="0"
+                                        inputmode="decimal"
+                                        class="form-control"
+                                        wire:model="estructuras.{{ $index }}.precio_unitario"
+                                        aria-label="Precio unitario de {{ $estructura['estructura'] }}"
+                                    >
+                                </div>
+                            </td>
+
+                            <!-- ESTADO -->
+                            <td class="text-center">
+                                <span class="badge bg-green-lt">
+                                    Editable
+                                </span>
+                            </td>
+
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="text-center py-5">
+                                <div class="text-secondary">
+                                    <i class="ti ti-database-off"
+                                       style="font-size: 32px;"></i>
+
+                                    <p class="mt-2 mb-0">
+                                        No hay precios de perfilería disponibles.
+                                    </p>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforelse
+
+                </tbody>
+            </table>
+        </div>
+
+        <!-- PIE DE TABLA -->
+        <div class="card-footer">
+            <div class="row align-items-center g-2">
+
+                <div class="col-12 col-md">
+                    <span class="text-secondary small">
+                        Total de estructuras:
+                        <strong>{{ count($estructuras) }}</strong>
+                    </span>
+                </div>
+
+                <div class="col-12 col-md-auto">
+                    <span class="text-secondary small">
+                        Modifique los precios y presione
+                        «Actualizar precios» para guardar.
+                    </span>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
 </div>

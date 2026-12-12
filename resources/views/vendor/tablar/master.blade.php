@@ -8,6 +8,19 @@
 
     {{-- Custom Meta Tags --}}
     @yield('meta_tags')
+
+    {{-- Favicon guardado en Personalización > Logo e identidad --}}
+    @php
+        try {
+            $pzCfg = \App\Models\ConfiguracionSistema::first();
+        } catch (\Throwable $e) {
+            $pzCfg = null;
+        }
+    @endphp
+    @if ($pzCfg?->favicon_url)
+        <link rel="icon" href="{{ $pzCfg->favicon_url }}">
+    @endif
+
     {{-- Title --}}
     <title>
         @yield('title_prefix', config('tablar.title_prefix', ''))

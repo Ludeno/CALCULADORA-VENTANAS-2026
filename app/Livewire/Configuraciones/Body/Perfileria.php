@@ -31,7 +31,7 @@ class Perfileria extends Component
     public function mount(Estrcuturas_api $estructuras_api)
     {
         // cargamos los datos de vidrio
-        $this->estructuras = $estructuras_api->precioEstructuras();
+        $this->estructuras = $estructuras_api->precioEstructuras() ?? [];
     }
 
 

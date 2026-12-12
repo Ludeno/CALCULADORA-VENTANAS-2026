@@ -67,7 +67,7 @@
                         </thead>
                         <tbody class="table-tbody">
 
-                            @foreach ($revestimientos as $index => $revestimiento)
+                            @foreach (($revestimientos ?? []) as $index => $revestimiento)
                             <tr>
                                 <td>{{ $revestimiento['id_precio_vidrio'] }}</td>
 

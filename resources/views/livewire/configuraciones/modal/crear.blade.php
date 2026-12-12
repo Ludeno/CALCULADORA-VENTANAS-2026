@@ -1,61 +1,173 @@
+
 <div
     wire:ignore.self
     class="modal fade"
     id="modalCrearRevestimiento"
-    tabindex="-1">
-
-    <div class="modal-dialog">
+    tabindex="-1"
+    aria-labelledby="tituloCrearRevestimiento"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-dialog-centered">
 
         <div class="modal-content">
 
+            <!-- ENCABEZADO -->
             <div class="modal-header">
 
-                <h5 class="modal-title">
-                    Crear un nuevo Revestimiento
+                <h5
+                    class="modal-title"
+                    id="tituloCrearRevestimiento"
+                >
+                    <i class="ti ti-plus me-2 text-primary"></i>
+                    Nuevo Revestimiento
                 </h5>
 
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Cerrar"
+                ></button>
+
             </div>
 
+            <!-- CUERPO DEL MODAL -->
             <div class="modal-body">
 
-                <!-- formulario para crear un nuevo revestimeinto -->
+                <p class="text-secondary mb-4">
+                    Complete los siguientes campos para registrar
+                    un nuevo revestimiento.
+                </p>
+
+                <!-- NOMBRE DEL REVESTIMIENTO -->
                 <div class="mb-3">
-                    <label for="" class="form-label">Revestimiento</label>
-                    <input type="text" class="form-control" wire:model="tipo_vidrio" />
-                    @error('tipo_vidrio') <span class="text-danger">{{ $message }}</span> @enderror
+
+                    <label
+                        for="crearTipoVidrio"
+                        class="form-label required"
+                    >
+                        Nombre del revestimiento
+                    </label>
+
+                    <input
+                        type="text"
+                        id="crearTipoVidrio"
+                        class="form-control @error('tipo_vidrio') is-invalid @enderror"
+                        wire:model="tipo_vidrio"
+                        placeholder="Ingrese el nombre del revestimiento"
+                    >
+
+                    @error('tipo_vidrio')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                    @enderror
+
                 </div>
+
+                <!-- PRECIO -->
                 <div class="mb-3">
-                    <label for="" class="form-label">Precio</label>
-                    <input type="number" class="form-control" wire:model="precio" step="0.01" />
-                    @error('precio') <span class="text-danger">{{ $message }}</span> @enderror
+
+                    <label
+                        for="crearPrecioRevestimiento"
+                        class="form-label required"
+                    >
+                        Precio
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            Bs
+                        </span>
+
+                        <input
+                            type="number"
+                            id="crearPrecioRevestimiento"
+                            class="form-control @error('precio') is-invalid @enderror"
+                            wire:model="precio"
+                            step="0.01"
+                            inputmode="decimal"
+                            placeholder="0.00"
+                        >
+
+                        @error('precio')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
+
+                    </div>
+
                 </div>
+
+                <!-- DIVISIÓN DEL PRECIO -->
                 <div class="mb-3">
-                    <label for="" class="form-label">Dividir el precio</label>
-                    <input type="number" class="form-control" wire:model="dividir" step="0.01"/>
-                    <small class="form-text text-body-secondary">Solo si se va a dividir el precio modifique esta parte, si no, entonces dejar por defecto</small>
-                    <br>
-                    @error('dividir') <span class="text-danger">{{ $message }}</span> @enderror
+
+                    <label
+                        for="crearDivisionPrecio"
+                        class="form-label"
+                    >
+                        Dividir el precio
+                    </label>
+
+                    <input
+                        type="number"
+                        id="crearDivisionPrecio"
+                        class="form-control @error('dividir') is-invalid @enderror"
+                        wire:model="dividir"
+                        step="0.01"
+                        inputmode="decimal"
+                    >
+
+                    <div class="form-hint mt-2">
+                        Modifique este valor únicamente si necesita
+                        dividir el precio. De lo contrario, conserve
+                        el valor predeterminado.
+                    </div>
+
+                    @error('dividir')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                    @enderror
+
                 </div>
-                <!-- end formulario -->
 
             </div>
 
+            <!-- PIE DEL MODAL -->
             <div class="modal-footer">
 
                 <button
-                    class="btn btn-secondary"
-                    data-bs-dismiss="modal">
-
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    data-bs-dismiss="modal"
+                >
                     Cancelar
-
                 </button>
 
                 <button
-                    class="btn btn-danger"
-                    wire:click="crearRevestimiento">
+                    type="button"
+                    class="btn btn-primary"
+                    wire:click="crearRevestimiento"
+                    wire:loading.attr="disabled"
+                    wire:target="crearRevestimiento"
+                >
+                    <span
+                        wire:loading.remove
+                        wire:target="crearRevestimiento"
+                    >
+                        <i class="ti ti-device-floppy me-1"></i>
+                        Guardar revestimiento
+                    </span>
 
-                    Enviar
-
+                    <span
+                        wire:loading
+                        wire:target="crearRevestimiento"
+                    >
+                        Guardando...
+                    </span>
                 </button>
 
             </div>
@@ -64,15 +176,21 @@
 
     </div>
 
-    <!-- script - cerrar modal - eliminar -->
+    <!-- CERRAR MODAL DESPUÉS DE GUARDAR -->
     @script
     <script>
         $wire.on('cerrar-modal', () => {
+            const modalElement = document.getElementById(
+                'modalCrearRevestimiento'
+            );
 
-            bootstrap.Modal
-                .getInstance(document.getElementById('modalCrearRevestimiento'))
-                .hide();
+            if (modalElement) {
+                const modal = bootstrap.Modal.getInstance(modalElement);
 
+                if (modal) {
+                    modal.hide();
+                }
+            }
         });
     </script>
     @endscript

@@ -2,25 +2,27 @@
 
 namespace App\Services\base;
 
-// api
 use App\Services\ApiService;
 
 class Revestimiento_api extends ApiService
 {
-    // get - todos los precios de los revestimeintos(vidrios)
+    // GET: obtener los precios de los vidrios.
     public function precioVidrios()
     {
         return $this->client()
+            ->connectTimeout(10)
+            ->timeout(30)
             ->get($this->apiUrl() . '/precio_vidrios')
+            ->throw()
             ->json(['precio_vidrios']);
     }
 
-    // patch - actualizamos todas los revestimeintos - enviamos a la api
+    // PATCH: actualizar los precios de los revestimientos.
     public function actualizarPreciosRevestimientos(array $revestimientos)
     {
         return $this->client()
             ->patch(
-                $this->apiUrl() . "/update_precio_revestimientos",
+                $this->apiUrl() . '/update_precio_revestimientos',
                 [
                     'revestimientos' => $revestimientos,
                 ]
@@ -28,7 +30,7 @@ class Revestimiento_api extends ApiService
             ->json();
     }
 
-    // delete - eliminamos un revestimiento - enviamos a la api
+    // DELETE: eliminar un revestimiento.
     public function eliminarRevestimiento(int $id_eliminar_revestimiento)
     {
         return $this->client()
@@ -38,14 +40,14 @@ class Revestimiento_api extends ApiService
             ->json();
     }
 
-    // post - creamos un revestimiento - enviamos a la api
+    // POST: crear un revestimiento.
     public function crearRevestimiento(array $nuevo_revestimiento)
     {
         return $this->client()
             ->post(
                 $this->apiUrl() . '/crear_revestimiento',
                 [
-                    'nuevo_revestimiento' => $nuevo_revestimiento
+                    'nuevo_revestimiento' => $nuevo_revestimiento,
                 ]
             )
             ->json();

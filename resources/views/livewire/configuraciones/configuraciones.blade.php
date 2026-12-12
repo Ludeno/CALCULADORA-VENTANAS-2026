@@ -1,70 +1,22 @@
 <div>
-
-    <div class="page-body">
+    <!-- PÁGINA PRINCIPAL DE CONFIGURACIÓN DE PRECIOS -->
+    <div class="page-body mt-2">
         <div class="container-xl">
 
-            <div class="row row-deck row-cards">
-                <div class="col-12">
-                    <div class="card">
-
-                        <!-- card header -->
-                        <div class="card-header">
-                            <h2 class="card-title">Todas las Configuraciones</h2>
-                        </div>
-                        <!-- end card header -->
-
-                        <!-- card body -->
-                        <div class="card-body border-bottom py-3">
-
-                            <h3>Configuraciones de Materia Prima</h3>
-
-                            <!-- configuracion de materia prima -->
-                            <livewire:configuraciones.body.perfileria />
-                            <livewire:configuraciones.body.accesorios />
-                            <livewire:configuraciones.body.revestimiento />
-
-                            <hr>
-
-                            <!-- configuracion de dolares -->
-                            <livewire:configuraciones.body.cambiodolares />
-
-                            <hr>
-
-                            <!-- configuracion de mano de obra -->
-                            <livewire:configuraciones.body.manoobra />
-                            <!-- configuracion de porcentaje de incidencias -->
-                            <livewire:configuraciones.body.porcentajeincidencias />
-
-                            <hr>
-
-                            <!-- descuentos l20 -->
-                            <div class="row">
-                                <div class="col-xl-6">
-                                    <livewire:configuraciones.body.descuentosl20 />
-                                </div>
-                                <div class="col-xl-6">
-                                    <livewire:configuraciones.body.descuentosvidriol20 />
-                                </div>
-                            </div>
-
-
-                            <!-- descuentos l25 -->
-                            <div class="row">
-                                <div class="col-xl-6">
-                                    <livewire:configuraciones.body.descuentosl25 />
-                                </div>
-                                <div class="col-xl-6">
-                                    <livewire:configuraciones.body.descuentosvidriol25 />
-                                </div>
-                            </div>
-
-                        </div>
-                        <!-- end card body -->
-
-                    </div>
+            <!-- ENCABEZADO COMPACTO -->
+            <div class="mb-3">
+                <h3 class="mb-0">
+                    <i class="ti ti-settings me-2"></i>
+                    Configuración de Precios
+                </h3>
+                <div class="text-secondary small">
+                    Administración de precios de perfilería, accesorios y revestimientos.
                 </div>
             </div>
+
+            <!-- MATERIA PRIMA -->
+            <livewire:configuraciones.body.materia-prima />
+
         </div>
     </div>
-
 </div>
